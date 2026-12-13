@@ -114,3 +114,18 @@
 .hero .button.cta{min-height:64px;font-size:1.0625rem;padding-inline:var(--s6)}
 .figure-top{display:none}
 }
+
+/* Viber: клієнт пише марку й проблему, майстер відповідає, коли звільнить руки (замість дзвінка посеред роботи). */
+.button.viber svg{color:#8f7ff7}.button.primary.viber{background:#5b45e0;color:#fff}.button.primary.viber svg{color:#fff}.button.primary.viber:hover{background:#4d38cc}
+.viber-link{display:flex;width:max-content;margin-top:var(--s2)}.viber-link svg{color:#8f7ff7}
+.cta-buttons{display:flex;flex-wrap:wrap;gap:var(--s4)}.final-cta .cta-buttons .button{min-width:220px}
+@media(max-width:699px){.mobile-call.has-viber{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3)}.mobile-call.has-viber .button.primary>span:last-child{display:none}.mobile-call.has-viber .button.primary{justify-content:center}.mobile-call.has-viber .viber{width:auto;min-height:56px;padding-inline:var(--s5);gap:var(--s2)}.cta-buttons{flex-direction:column;width:100%}.final-cta .cta-buttons .button{width:100%;min-width:0}}
+@media print{.viber,.viber-link{display:none}}
+/* Ціна в картці послуги й заглушка під прайс власника в демо. */
+.service-price{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s4)}.service-price strong{font-size:var(--card-title);color:var(--ink)}.service-price.is-slot strong{color:var(--muted);border-bottom:1px dashed var(--muted)}.service-price span{font-size:var(--micro);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.demo-note{border-left:2px dashed var(--accent);padding-left:var(--s4);color:var(--muted);font-size:var(--small);margin-bottom:var(--s8)}
+/* «Як записатися»: три кроки замість дзвінка посеред роботи. */
+.booking{border-top:1px solid var(--line)}.step-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--s6)}.step-card{border-top:1px solid var(--line);padding-top:var(--s6)}.step-card .card-index{color:var(--accent);font-size:var(--card-title);margin-bottom:var(--s4)}.step-card h3{font-size:var(--card-title)}.step-card p{color:var(--muted);margin-top:var(--s3)}.booking .actions{margin-top:var(--s10)}
+@media(min-width:700px){.step-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s8)}}
+@media(max-width:699px){.booking .actions{flex-direction:column}.booking .button{width:100%}}
+.service-grid .service-card .service-price{margin-top:auto;padding-top:var(--s4)}.service-grid .service-card .service-price+.service-phone{margin-top:0}
