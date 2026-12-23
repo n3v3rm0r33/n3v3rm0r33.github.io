@@ -2,515 +2,319 @@
 
 
 
-
 <!doctype html>
 <html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000">
-  <meta name="theme-color" content="#111212">
-  <meta property="og:title" content="СТО Master Auto — демо-концепт">
-  <meta property="og:description" content="заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="preview.jpg">
   <title>СТО Master Auto — автосервіс · Чернівецька · Демо-концепт</title>
+  <meta name="description" content="Розвал-сходження, ремонт коробки передач та ремонт автомобіля. Фастівська вулиця, Ковпака.">
+  <meta name="theme-color" content="#0a1020">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="СТО Master Auto — демо-концепт">
+  <meta property="og:description" content="Розвал-сходження, ремонт коробки передач та ремонт автомобіля. Фастівська вулиця, Ковпака.">
+  <meta property="og:image" content="preview.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  
-  <script src="assets/gallery.js" defer></script>
-  <script src="assets/reviews.js" defer></script>
+  <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
   
 </head>
-<body>
+<body data-design="volt">
   <a class="skip" href="#main">Перейти до вмісту</a>
-  <aside data-demo><div class="demo-strip"><div class="container">Демо-концепт <span>Попередній перегляд</span></div></div></aside>
-  <header class="header container">
-    <a class="brand" href="#main" aria-label="СТО Master Auto — на початок">
-      СТО Master Auto<span>Автосервіс · Чернівецька</span>
-    </a>
-    <nav aria-label="Основна навігація">
-      <a href="#services">Послуги</a>
-      <a href="#photos">Фото</a>
-      <a href="#reviews">Відгуки</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
-    <a class="header-phone" href="tel:+380508808833">050 880 8833 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+  <header class="header" id="top">
+    <div class="container header-row">
+      <a class="logo " href="#top" aria-label="СТО Master Auto — на початок"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text"><b>СТО Master</b> Auto</span></a>
+      <nav class="nav" id="nav" aria-label="Розділи сайту">
+        <a href="#services">Послуги</a>
+        <a href="#photos">Фото</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a class="header-phone" href="tel:+380508808833" aria-label="Зателефонувати: 050 880 8833"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>050 880 8833</span></a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="square" aria-hidden="true"></span><span>Автосервіс</span><span class="hero-place">Фастівська вулиця / Ковпака</span></p>
-        <h1 id="hero-title" style="--chars:7;--fit:3.703">СТО Master Auto<span class="period" aria-hidden="true">.</span></h1>
-        <p class="hero-statement">Ремонт і технічне обслуговування</p>
-        <p class="hero-description">заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000</p>
-        <div class="actions">
+    <section class="hero hero-portrait" aria-labelledby="hero-title">
+      <div class="hero-media"><img src="assets/photo-2.jpg" alt="СТО Master Auto" fetchpriority="high" decoding="async"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span class="hero-place">Автосервіс · Фастівська вулиця</span></p>
+          <h1 class="hero-title is-medium reveal" id="hero-title" style="--fit:5.709">СТО Master <em>Auto</em></h1>
           
-            <a class="button primary cta" href="tel:+380508808833"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 3 4 1 1 5-3 2c2 3 3 4 6 6l2-3 5 1 1 4c-1 3-5 3-9 1S3 13 3 8c0-2 0-4 2-5Z"/></svg>Зателефонувати</a>
-          
-          <a class="button route secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A1%D0%A2%D0%9E+Master+Auto%2C+%D0%B7%D0%B0%D1%97%D0%B7%D0%B4+%D0%B7+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%96%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9A%D0%BE%D0%B2%D0%BF%D0%B0%D0%BA%D0%B0%2C+%D0%A4%D0%B0%D1%81%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C+7%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D0%B5%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+58000&amp;destination_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Прокласти маршрут <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <p class="hero-lead reveal">Розвал-сходження, ремонт коробки передач та ремонт автомобіля. Фастівська вулиця, Ковпака.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-accent cta" href="tel:+380508808833"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+            <a class="btn btn-ghost" href="#booking">Записатися на ремонт</a>
+            
+          </div>
+          <ul class="chips reveal">
+            <li class="chip" data-status><span class="led" aria-hidden="true"></span><span data-status-text>ПН–ПТ 08:00–18:00</span></li>
+            <li class="chip"><span class="chip-star" aria-hidden="true">★</span><span><b>5,0</b> · 50 відгуків у Google</span></li>
+          </ul>
         </div>
-        <a class="hero-phone" href="tel:+380508808833">050 880 8833</a>
       </div>
-      <figure class="vehicle-frame photo-frame">
-        <div class="figure-top"><span>СТО Master Auto</span><span>Чернівецька</span></div>
-        
-          <img class="hero-photo" src="assets/photo-1.jpg" alt="СТО Master Auto" width="480" height="360" fetchpriority="high" decoding="async">
-        
-      </figure>
+      <div class="hero-stripe" aria-hidden="true"></div>
     </section>
 
-    
-      <div class="quick-facts container">
-        <div><span class="meta-label">ЗНАЙТИ НАС</span><p>заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000</p></div>
-        <div><span class="meta-label">ГРАФІК РОБОТИ</span>
-    <dl class="hours compact">
-      <div><dt>ПН–ПТ</dt><dd>08:00–18:00</dd></div><div><dt>СБ–НД</dt><dd>Зачинено</dd></div>
-    </dl>
-  </div>
-        
-          <a class="rating-link" href="#reviews">
-            <strong>5<span>/ 5</span></strong>
-            <span>50 відгуків <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7 10 10M7 17h10V7"/></svg></span>
-          </a>
-        
+    <section class="facts" aria-label="Коротко про сервіс">
+      <div class="container facts-grid" style="--n:3">
+        <div class="fact reveal"><span class="fact-num" data-count="5.0" data-decimals="1">5,0</span><span class="fact-label">середня оцінка у Google Maps</span></div><div class="fact reveal"><span class="fact-num" data-count="50" data-decimals="0">50</span><span class="fact-label">відгуків від клієнтів</span></div><div class="fact reveal"><span class="fact-num">5</span><span class="fact-label">днів на тиждень приймаємо авто</span></div>
       </div>
-    
+    </section>
 
-    
-      <section class="section container" id="photos" aria-labelledby="photos-title">
-        <div class="section-heading">
-          <h2 id="photos-title">Фото сервісу</h2>
-          <p class="section-intro" id="photos-help">Перемикайте фото стрілками. Натисніть на знімок, щоб відкрити повністю.</p>
-        </div>
-        
-        <div class="photos" role="region" tabindex="0" aria-label="Галерея фото сервісу" aria-describedby="photos-help">
-          
-            <figure class="gallery-slide is-active" id="photo-1" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-1" aria-label="Відкрити фото сервісу 1">
-                  <img src="assets/photo-1.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <span class="gallery-arrow is-disabled" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-2" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>1 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLfPEz9_CSCXlyrIrvyU0L9lBW0K-fbaH9bbcl1mvFil6yr3AD26AG7jyHt03lga76TMtj52sjczFsR9aYV-c1Kj_t_21w6uS8uvKMVcRXqcpbqi_SlHxDrgRbSczXH5G4Z5ORxu" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-2" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-2" aria-label="Відкрити фото сервісу 2">
-                  <img src="assets/photo-2.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-3" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>2 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7AgrosvSpTAHQyr4OHJS-0NlOD9r0AqTO9_BBY7tCczXxpkyEFw9BPk1EnFm9duDNz7ImKbe519foJXHqb_aG5dgL9bFAbTOWx3nHaHtU70Dazj03LkVyvvyIgEMwWjLHlpmM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-3" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-3" aria-label="Відкрити фото сервісу 3">
-                  <img src="assets/photo-3.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-2" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-4" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>3 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9caIwEYn45QzyxqbbKcZX7eAnIGaA3UKLyYRJlE0JxT7yucJQCDc_cJIrmhAOJ3tB2ZobZD0FmzWaWQBA1F5TfvFy13ioaMmph2_jDmb_e9l7pAfkr9q-LFS3uiFtGy6A9Bw" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-4" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-4" aria-label="Відкрити фото сервісу 4">
-                  <img src="assets/photo-4.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-3" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-5" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>4 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Twrlab8CIEQXHbAjOgIJ2ieAlmAwaFVx0QszbWhEC--EE3SEKOyHPn6KyzOJpFMG52zjFlflYTOBjlM76VprQ0hYplC93CfddAlHoFrhshlgWbnSI9IC9CQjiIqGqX1gcJhXRKFQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-5" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-5" aria-label="Відкрити фото сервісу 5">
-                  <img src="assets/photo-5.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-4" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-6" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>5 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TyYLjjg_T6Y5w2qOfjARyrKdCczyiyGUMneLfA7TPN__n27-EdziYbbZv_7uH_6fZs5S-2VfvJUsTiWA6IaUESR--Zm9ey-LOD4ZDpQHLpng8F5tpDUtTDUMtLoYvasHe0rSc" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-6" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-6" aria-label="Відкрити фото сервісу 6">
-                  <img src="assets/photo-6.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-5" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-7" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>6 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9yiPsahlcGT4bk7ZDgbHYCoQRFlcQDl1rXUDJ2uFI_z_wR77r4p3WvPv0bOMPfqwTfT1ywt6ThHd2tRAKu-IFdEq60lYq5VaZY8BQH3O5t1K46Kyqk9PA4G1ZYPA_Q3m3iqNOFg" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-7" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-7" aria-label="Відкрити фото сервісу 7">
-                  <img src="assets/photo-7.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-6" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <span class="gallery-arrow is-disabled" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></span>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>7 / 7</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSbEUSA_BR7l042NKsgthAmYZbUCm0VPgdSlGJ27AhAbLuT7XehEAXiLz0zoFij4A4j3yCldfaO0eCMheyZuxtipdOFBQr890kVLTkk586iXBQCE541sojedN_zdzlkDObgXU5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-        </div>
-        
-          <div class="photo-viewer" id="photo-view-1" data-photo-index="0" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-1" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-1.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/grass-cs/AABkmLfPEz9_CSCXlyrIrvyU0L9lBW0K-fbaH9bbcl1mvFil6yr3AD26AG7jyHt03lga76TMtj52sjczFsR9aYV-c1Kj_t_21w6uS8uvKMVcRXqcpbqi_SlHxDrgRbSczXH5G4Z5ORxu" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото" disabled><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-2" data-photo-index="1" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-2" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-2.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7AgrosvSpTAHQyr4OHJS-0NlOD9r0AqTO9_BBY7tCczXxpkyEFw9BPk1EnFm9duDNz7ImKbe519foJXHqb_aG5dgL9bFAbTOWx3nHaHtU70Dazj03LkVyvvyIgEMwWjLHlpmM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-3" data-photo-index="2" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-3" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-3.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9caIwEYn45QzyxqbbKcZX7eAnIGaA3UKLyYRJlE0JxT7yucJQCDc_cJIrmhAOJ3tB2ZobZD0FmzWaWQBA1F5TfvFy13ioaMmph2_jDmb_e9l7pAfkr9q-LFS3uiFtGy6A9Bw" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-4" data-photo-index="3" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-4" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-4.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Twrlab8CIEQXHbAjOgIJ2ieAlmAwaFVx0QszbWhEC--EE3SEKOyHPn6KyzOJpFMG52zjFlflYTOBjlM76VprQ0hYplC93CfddAlHoFrhshlgWbnSI9IC9CQjiIqGqX1gcJhXRKFQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-5" data-photo-index="4" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-5" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-5.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TyYLjjg_T6Y5w2qOfjARyrKdCczyiyGUMneLfA7TPN__n27-EdziYbbZv_7uH_6fZs5S-2VfvJUsTiWA6IaUESR--Zm9ey-LOD4ZDpQHLpng8F5tpDUtTDUMtLoYvasHe0rSc" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-6" data-photo-index="5" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-6" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-6.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9yiPsahlcGT4bk7ZDgbHYCoQRFlcQDl1rXUDJ2uFI_z_wR77r4p3WvPv0bOMPfqwTfT1ywt6ThHd2tRAKu-IFdEq60lYq5VaZY8BQH3O5t1K46Kyqk9PA4G1ZYPA_Q3m3iqNOFg" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-7" data-photo-index="6" popover role="dialog" aria-label="СТО Master Auto">
-            <button class="photo-close" type="button" popovertarget="photo-view-7" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-7.jpg" alt="СТО Master Auto" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSbEUSA_BR7l042NKsgthAmYZbUCm0VPgdSlGJ27AhAbLuT7XehEAXiLz0zoFij4A4j3yCldfaO0eCMheyZuxtipdOFBQr890kVLTkk586iXBQCE541sojedN_zdzlkDObgXU5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото" disabled><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-        
-        <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Переглянути фото в джерелі <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-      </section>
-    
-
-    
-      <section class="section container" id="services" aria-labelledby="services-title">
-        <div class="section-heading">
-          <p class="eyebrow">01 / РОБОТИ СЕРВІСУ</p>
-          <h2 id="services-title">Послуги</h2>
+    <section class="section tone-paper services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Послуги</p>
+          <h2 class="section-title" id="services-title">Що робимо</h2>
           <p class="section-intro">Послуги взято з назви картки Google Maps і відгуків клієнтів.</p>
         </div>
-        <div class="service-grid">
+        <div class="services n-4">
           
-            <article class="service-card"><h3>Розвал-сходження</h3>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 9 9 39M36 9l3 30M17 9l-3 30M31 9l3 30M16 24h16"/><circle cx="24" cy="24" r="3"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">01</span>
+              <h3>Розвал-сходження</h3>
               <p>Регулювання кутів встановлення коліс для рівного керування й рівномірного зносу шин.</p>
-              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Ремонт коробки передач</h3>
-              <p>Відновлення працездатності механізму шляхом заміни пошкоджених деталей та налаштування вузлів.</p>
-              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Ремонт автомобіля</h3>
-              <p>Комплекс заходів з усунення несправностей та відновлення повної справності транспортного засобу.</p>
-              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Підбір запчастин</h3>
-              <p>Пошук та замовлення сумісних і якісних деталей відповідно до технічних характеристик транспортного засобу.</p>
-              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-        </div>
-        
-      </section>
-    
-
-    
-
-    
-      <section class="section container reviews-section" id="reviews" aria-labelledby="reviews-title">
-        <div class="section-heading"><p class="eyebrow">03 / ДОСВІД КЛІЄНТІВ</p><h2 id="reviews-title">Відгуки наших клієнтів</h2></div>
-        
-        <div class="review-layout">
-          <div class="rating-summary">
-            <div class="rating-score">
-              <div class="rating-number">5<span>/5</span></div>
-              <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span>
+              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном</a>
             </div>
-            <p>50 відгуків</p>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Оцінка в Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          <div class="review-list">
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Швидке та якісне обслуговування. Детально пояснюючи причину неполадки, доволі швидко працюють</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Дуже задоволенна роботою цього СТО! Майстри знають свою справу, все пояснюють доступно, працюють швидко та якісно. Машина після ремонту як нова! Ціни адекватні, атмосфера приємна. Обов’язково звертатимуся ще й рекомендуватиму друзям!</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Хороший сервіс, кваліфікований підхід до поломки, точний підбір запчастин, зручність по зберіганню автомобіля на площадці перед сервісом, приємні ціни по роботам.</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 14v20M24 14v20M37 14v20M11 24h26"/><circle cx="11" cy="10" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="37" cy="10" r="3"/><circle cx="11" cy="38" r="3"/><circle cx="24" cy="38" r="3"/><circle cx="37" cy="38" r="3"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">02</span>
+              <h3>Ремонт коробки передач</h3>
+              <p>Комплекс робіт з відновлення працездатності механічної чи автоматичної трансмісії.</p>
+              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 30v-6l5-2 5-9h15l7 9 5 2v6h-4M33 30H18M10 30H6"/><circle cx="14" cy="31" r="4"/><circle cx="36" cy="31" r="4"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">03</span>
+              <h3>Ремонт автомобіля</h3>
+              <p>Процес усунення несправностей та відновлення робочого стану транспортного засобу.</p>
+              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 41 14v20L24 43 7 34V14zM7 14l17 9 17-9M24 23v20M15.5 9.5l17 9"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">04</span>
+              <h3>Підбір запчастин</h3>
+              <p>Пошук та вибір необхідних деталей і комплектуючих відповідно до марки та моделі авто.</p>
+              <a class="text-link service-phone" href="tel:+380508808833">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+        </div>
+        <div class="services-more reveal">
+          <p><b>Не знайшли свою послугу?</b> Опишіть задачу телефоном і уточніть вартість та час.</p>
+          <a class="btn btn-dark" href="tel:+380508808833">050 880 8833</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="why" aria-labelledby="why-title">
+      <div class="container why">
+        <div class="why-intro">
+          <p class="kicker">Чому до нас їдуть</p>
+          <h2 class="section-title" id="why-title">Про нас кажуть клієнти</h2>
+          <p class="section-intro">Нічого не вигадуємо: кожен пункт — дослівна цитата з відгуку в Google Maps.</p>
+          <figure class="why-photo reveal"><img src="assets/photo-1.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></figure>
+        </div>
+        <ol class="why-list">
+          <li class="why-item reveal"><h3>Кваліфікація співробітників</h3><blockquote>«Кваліфікація співробітників на висоті, після керування мені ще показали проблемне місце в моєму авто.»</blockquote></li><li class="why-item reveal"><h3>Адекватна ціна</h3><blockquote>«Ціни адекватні, атмосфера приємна.»</blockquote></li><li class="why-item reveal"><h3>Підбір матеріалів</h3><blockquote>«Хороший підхід до клієнта, є підбір матеріалів під кожного клієнта.»</blockquote></li>
+          
+        </ol>
+      </div>
+    </section>
+
+    <section class="section tone-ink" id="photos" aria-labelledby="photos-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Фото</p>
+          <h2 class="section-title" id="photos-title">Фото сервісу</h2>
+          <p class="section-intro">Натисніть на знімок, щоб відкрити повністю.</p>
+        </div>
+        <div class="gallery is-odd">
+          <div class="gallery-row" style="--sum:5.062">
+            <figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 1"><img src="assets/photo-1.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/grass-cs/AABkmLfPEz9_CSCXlyrIrvyU0L9lBW0K-fbaH9bbcl1mvFil6yr3AD26AG7jyHt03lga76TMtj52sjczFsR9aYV-c1Kj_t_21w6uS8uvKMVcRXqcpbqi_SlHxDrgRbSczXH5G4Z5ORxu" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 2"><img src="assets/photo-2.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S7AgrosvSpTAHQyr4OHJS-0NlOD9r0AqTO9_BBY7tCczXxpkyEFw9BPk1EnFm9duDNz7ImKbe519foJXHqb_aG5dgL9bFAbTOWx3nHaHtU70Dazj03LkVyvvyIgEMwWjLHlpmM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 3"><img src="assets/photo-3.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R9caIwEYn45QzyxqbbKcZX7eAnIGaA3UKLyYRJlE0JxT7yucJQCDc_cJIrmhAOJ3tB2ZobZD0FmzWaWQBA1F5TfvFy13ioaMmph2_jDmb_e9l7pAfkr9q-LFS3uiFtGy6A9Bw" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 4"><img src="assets/photo-4.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Twrlab8CIEQXHbAjOgIJ2ieAlmAwaFVx0QszbWhEC--EE3SEKOyHPn6KyzOJpFMG52zjFlflYTOBjlM76VprQ0hYplC93CfddAlHoFrhshlgWbnSI9IC9CQjiIqGqX1gcJhXRKFQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 5"><img src="assets/photo-5.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TyYLjjg_T6Y5w2qOfjARyrKdCczyiyGUMneLfA7TPN__n27-EdziYbbZv_7uH_6fZs5S-2VfvJUsTiWA6IaUESR--Zm9ey-LOD4ZDpQHLpng8F5tpDUtTDUMtLoYvasHe0rSc" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 6"><img src="assets/photo-6.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q9yiPsahlcGT4bk7ZDgbHYCoQRFlcQDl1rXUDJ2uFI_z_wR77r4p3WvPv0bOMPfqwTfT1ywt6ThHd2tRAKu-IFdEq60lYq5VaZY8BQH3O5t1K46Kyqk9PA4G1ZYPA_Q3m3iqNOFg" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.562"><button class="shot" type="button" aria-label="Відкрити фото 7"><img src="assets/photo-7.jpg" alt="СТО Master Auto" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RSbEUSA_BR7l042NKsgthAmYZbUCm0VPgdSlGJ27AhAbLuT7XehEAXiLz0zoFij4A4j3yCldfaO0eCMheyZuxtipdOFBQr890kVLTkk586iXBQCE541sojedN_zdzlkDObgXU5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure>
           </div>
         </div>
-        
-      </section>
-    
+        <p class="gallery-more"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Переглянути фото в джерелі</a></p>
+      </div>
+    </section>
 
-    <section class="contacts-band" id="contacts" aria-labelledby="contacts-title">
-      <div class="section container">
-        <div class="section-heading"><p class="eyebrow">04 / КОНТАКТИ</p><h2 id="contacts-title">заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000</h2></div>
-        <div class="contact-layout">
-          <div class="contact-details">
-            <address>заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000<br>Чернівецька</address>
-            <a class="contact-phone" href="tel:+380508808833">050 880 8833 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    <section class="section tone-paper" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews-head">
+          <div class="score reveal"><span class="score-num">5,0</span><span class="stars" role="img" aria-label="Оцінка 5,0 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span><span class="score-label">50 відгуків у Google Maps</span></div>
+          <div><p class="kicker">Відгуки</p><h2 class="section-title" id="reviews-title">Що пишуть клієнти</h2></div>
+        </div>
+        <div class="reviews">
+          <article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
             
-    <dl class="hours">
-      <div><dt>ПН–ПТ</dt><dd>08:00–18:00</dd></div><div><dt>СБ–НД</dt><dd>Зачинено</dd></div>
-    </dl>
-  
-            <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          
-            <div class="map-frame">
-              <iframe src="https://maps.google.com/maps?q=%D0%A1%D0%A2%D0%9E+Master+Auto%2C+%D0%B7%D0%B0%D1%97%D0%B7%D0%B4+%D0%B7+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%96%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9A%D0%BE%D0%B2%D0%BF%D0%B0%D0%BA%D0%B0%2C+%D0%A4%D0%B0%D1%81%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C+7%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D0%B5%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+58000&amp;output=embed&amp;hl=uk&amp;z=16" title="Інтерактивна мапа · СТО Master Auto" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-              
-            </div>
+            <p class="review-text">Швидке та якісне обслуговування. Детально пояснюючи причину неполадки, доволі швидко працюють</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article><article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
+            
+            <p class="review-text">Чудовий автосервіс! Обслуговуємо тут наш робочий автопарк і завжди задоволені якістю робіт. Майстри професійні, ремонти виконують швидко та якісно, завжди дають корисні рекомендації. Ціни адекватні, обслуговування на високому рівні. Рекомендуємо!</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article><article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
+            
+            <p class="review-text">Хороший сервіс, кваліфікований підхід до поломки, точний підбір запчастин, зручність по зберіганню автомобіля на площадці перед сервісом, приємні ціни по роботам.</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article>
+        </div>
+        <p class="reviews-links"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Усі відгуки в Google Maps</a></p>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div>
+          <p class="kicker">Часті запитання</p>
+          <h2 class="section-title" id="faq-title">Відповіді без дзвінка</h2>
+          <p class="section-intro">Ціна, запис, графік і адреса: усе, про що зазвичай питають телефоном.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Скільки коштуватиме ремонт?</summary>
+            <p>Залежить від авто й роботи. Напишіть у формі запису марку, рік і що турбує, тоді вартість можна уточнити ще до приїзду.</p>
+            <a class="text-link" href="#booking">Описати задачу</a>
+          </details>
+          <details class="faq-item">
+            <summary>Як записатися?</summary>
+            <p>Оберіть зручний день і час у формі, сайт сам складе повідомлення. Лишиться надіслати його у Viber.</p>
+            <a class="text-link" href="#booking">Записатися</a>
+          </details>
+          <details class="faq-item">
+            <summary>Коли ви працюєте?</summary>
+            <p>ПН–ПТ 08:00–18:00, СБ–НД зачинено. У святкові дні графік може відрізнятися.</p>
+            
+          </details>
+          <details class="faq-item">
+            <summary>Де ви знаходитесь?</summary>
+            <p>заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000</p>
+            <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A1%D0%A2%D0%9E+Master+Auto%2C+%D0%B7%D0%B0%D1%97%D0%B7%D0%B4+%D0%B7+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%96%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9A%D0%BE%D0%B2%D0%BF%D0%B0%D0%BA%D0%B0%2C+%D0%A4%D0%B0%D1%81%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C+7%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D0%B5%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+58000&amp;destination_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Прокласти маршрут</a>
+          </details>
+          <details class="faq-item">
+            <summary>Що ви робите?</summary>
+            <p>Розвал-сходження, ремонт коробки передач, ремонт автомобіля, підбір запчастин. Не знайшли свого? Напишіть, що турбує.</p>
+            
+          </details>
+          <details class="faq-item">
+            <summary>Чи поясните, що саме треба ремонтувати?</summary>
+            <p>Клієнт у відгуку на Google Maps пише:</p><blockquote>«після керування мені ще показали проблемне місце в моєму авто. Що у свою чергу пояснило поведінку»</blockquote>
+            
+            
+          </details>
+          <details class="faq-item">
+            <summary>Чи доведеться чекати в черзі?</summary>
+            <p>Клієнт у відгуку на Google Maps пише:</p><blockquote>«Взяли нас поза чергою, і зробили швидко якісний ремонт»</blockquote>
+            
+            
+          </details>
+          <details class="faq-item">
+            <summary>Чи допомагаєте із запчастинами?</summary>
+            <p>Клієнт у відгуку на Google Maps пише:</p><blockquote>«є підбір матеріалів під кожного клієнта.»</blockquote>
+            
+            
+          </details>
           
         </div>
       </div>
     </section>
 
-    
-      <section class="section container final-cta" aria-labelledby="cta-title">
-        <p class="eyebrow">ТЕЛЕФОН СЕРВІСУ</p>
-        <h2 id="cta-title">Зателефонуйте нам</h2>
-        <div><p>Уточніть доступні роботи, вартість<br>і час приїзду.</p><a class="button primary" href="tel:+380508808833">Зателефонувати <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-      </section>
-    
+    <section class="section tone-accent" id="booking" aria-labelledby="booking-title">
+      <div class="container booking">
+        <div class="booking-text">
+          <p class="kicker">Запис</p>
+          <h2 class="section-title" id="booking-title">Запишіться за хвилину</h2>
+          <p>Оберіть послугу й зручний час, і сайт складе повідомлення. Надішліть його у Viber або просто зателефонуйте.</p>
+          <a class="booking-phone" href="tel:+380508808833">050 880 8833</a>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <fieldset class="field"><legend>Послуга</legend><div class="pills">
+            <label><input type="checkbox" name="service" value="Розвал-сходження"><span>Розвал-сходження</span></label><label><input type="checkbox" name="service" value="Ремонт коробки передач"><span>Ремонт коробки передач</span></label><label><input type="checkbox" name="service" value="Ремонт автомобіля"><span>Ремонт автомобіля</span></label><label><input type="checkbox" name="service" value="Підбір запчастин"><span>Підбір запчастин</span></label>
+          </div></fieldset>
+          <label class="field"><span>Авто</span><input type="text" name="car" placeholder="Марка, модель, рік" autocomplete="off"></label>
+          <div class="field-row">
+            <label class="field"><span>Зручний день</span><select name="day"><option value="">Будь-який найближчий</option></select></label>
+            <label class="field"><span>Зручний час</span><select name="time"><option value="">Будь-який</option><option>зранку</option><option>вдень</option><option>ближче до вечора</option></select></label>
+          </div>
+          <label class="field"><span>Що турбує? <small>(необов’язково)</small></span><textarea name="note" rows="2" placeholder="Наприклад: стукає спереду справа на ямах"></textarea></label>
+          <div class="message" aria-live="polite"><span class="message-label">Ваше повідомлення</span><p id="message">Добрий день! Хочу записатися на СТО.</p></div>
+          <div class="booking-actions">
+            <a class="btn btn-light" id="send" href="viber://chat?number=%2B380508808833">Скопіювати й відкрити Viber</a>
+            <a class="btn btn-outline" href="tel:+380508808833">Зателефонувати</a>
+          </div>
+          <p class="toast" id="toast" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="contacts" aria-labelledby="contacts-title">
+      <div class="container contacts">
+        <div class="contact-details">
+          <p class="kicker">Контакти</p>
+          <h2 class="section-title" id="contacts-title">Як нас знайти</h2>
+          <dl class="contact-list">
+            <div><dt>Адреса</dt><dd><span class="contact-address">заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000</span></dd></div>
+            <div><dt>Телефон</dt><dd><a class="contact-phone" href="tel:+380508808833">050 880 8833</a></dd></div>
+          </dl>
+          <div class="hours">
+            <div class="hours-head"><h3>Графік роботи</h3><span class="hours-status" data-status hidden><span class="led" aria-hidden="true"></span><span data-status-text></span></span></div>
+            <table><tbody>
+              <tr data-day="1"><th scope="row">Понеділок</th><td>08:00–18:00</td></tr><tr data-day="2"><th scope="row">Вівторок</th><td>08:00–18:00</td></tr><tr data-day="3"><th scope="row">Середа</th><td>08:00–18:00</td></tr><tr data-day="4"><th scope="row">Четвер</th><td>08:00–18:00</td></tr><tr data-day="5"><th scope="row">Пʼятниця</th><td>08:00–18:00</td></tr><tr data-day="6"><th scope="row">Субота</th><td class="is-off">Зачинено</td></tr><tr data-day="0"><th scope="row">Неділя</th><td class="is-off">Зачинено</td></tr>
+              
+            </tbody></table>
+            <p class="hours-note">У святкові дні графік може відрізнятися, краще уточнити телефоном.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-accent route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A1%D0%A2%D0%9E+Master+Auto%2C+%D0%B7%D0%B0%D1%97%D0%B7%D0%B4+%D0%B7+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%96%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9A%D0%BE%D0%B2%D0%BF%D0%B0%D0%BA%D0%B0%2C+%D0%A4%D0%B0%D1%81%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C+7%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D0%B5%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+58000&amp;destination_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Прокласти маршрут</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A1%D0%A2%D0%9E+Master+Auto&amp;query_place_id=ChIJpcLB_WcJNEcR6A6Ha8gBIoQ" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps</a>
+          </div>
+        </div>
+        <div class="contact-map">
+          <div class="map"><iframe src="https://maps.google.com/maps?q=%D0%A1%D0%A2%D0%9E+Master+Auto%2C+%D0%B7%D0%B0%D1%97%D0%B7%D0%B4+%D0%B7+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%96%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9A%D0%BE%D0%B2%D0%BF%D0%B0%D0%BA%D0%B0%2C+%D0%A4%D0%B0%D1%81%D1%82%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%2C+7%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96%2C+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D0%B5%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+58000&amp;output=embed&amp;hl=uk&amp;z=16" title="Інтерактивна мапа · СТО Master Auto" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+          
+          
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top"><span class="footer-brand">СТО Master Auto<span class="period" aria-hidden="true">.</span></span><a href="#main">На початок <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div>
+    <div class="container footer-row">
+      <a class="logo footer-brand" href="#top" aria-label="СТО Master Auto — на початок"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text"><b>СТО Master</b> Auto</span></a>
+      <p>заїзд з вулиці, вулиця Ковпака, Фастівська вулиця, 7, Чернівці, Чернівецька область, 58000 · <a href="tel:+380508808833">050 880 8833</a></p>
       <p class="disclaimer">Демо-концепт сайту для «СТО Master Auto». Підготовлено як пропозицію. Видалимо за першим проханням.</p>
     </div>
   </footer>
-  
-    <div class="mobile-call"><a class="button primary" href="tel:+380508808833"><span>Зателефонувати</span><span>050 880 8833 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div>
-  
+
+  <a class="callbar" href="tel:+380508808833"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" hidden>
+    <button class="lb-close" type="button" data-lb="close" aria-label="Закрити">×</button>
+    <button class="lb-arrow lb-prev" type="button" data-lb="prev" aria-label="Попереднє фото">‹</button>
+    <figure><img id="lb-image" src="assets/photo-1.jpg" alt=""><figcaption><span id="lb-count"></span> <span id="lb-credit"></span></figcaption></figure>
+    <button class="lb-arrow lb-next" type="button" data-lb="next" aria-label="Наступне фото">›</button>
+  </div>
+  <script type="application/json" id="week">[[480, 1080], [480, 1080], [480, 1080], [480, 1080], [480, 1080], null, null]</script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
