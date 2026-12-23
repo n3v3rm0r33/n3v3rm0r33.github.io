@@ -135,7 +135,7 @@ p { margin: 0; }
 .text-link { font-weight: 700; font-size: 14px; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .service-phone { margin-top: auto; }
 .services-more { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 24px 28px; border: 2px dashed color-mix(in srgb, currentColor 22%, transparent); border-radius: var(--radius-lg); }
-.services-more p { max-width: 640px; }
+.services-more p { flex: 1 1 300px; }
 
 /* за що хвалять */
 .why { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
@@ -345,7 +345,7 @@ p { margin: 0; }
   --stripe: linear-gradient(90deg, transparent, var(--accent-hi), transparent);
 }
 [data-design="gloss"] .hero { align-items: center; text-align: center; }
-[data-design="gloss"] .hero-media::after { background: radial-gradient(75% 75% at 50% 50%, rgba(var(--ink-rgb), .8), rgba(var(--ink-rgb), .5) 100%), linear-gradient(0deg, var(--ink), transparent 35%), linear-gradient(180deg, rgba(var(--ink-rgb), .8), transparent 25%); }
+[data-design="gloss"] .hero-media::after { background: radial-gradient(75% 75% at 50% 50%, rgba(var(--ink-rgb), .74), rgba(var(--ink-rgb), .38) 100%), linear-gradient(0deg, var(--ink), transparent 35%), linear-gradient(180deg, rgba(var(--ink-rgb), .8), transparent 25%); }
 [data-design="gloss"] :is(.eyebrow, .hero-actions, .chips) { justify-content: center; }
 [data-design="gloss"] .hero-lead { margin-inline: auto; }
 [data-design="gloss"] .hero-title.is-short { --h1: clamp(54px, 10vw, 136px); }
