@@ -35,6 +35,7 @@ p { margin: 0; }
 .logo-mark i:nth-child(3) { opacity: .4; }
 .logo-text { font: var(--slant) 500 16px/1.2 var(--head); letter-spacing: .04em; text-transform: uppercase; max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .logo-text b { font-weight: 800; }
+.footer .logo-text { display: block; white-space: normal; max-width: 330px; }
 .header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h); color: var(--header-text, #fff); transition: background .3s, box-shadow .3s, height .3s, color .3s; }
 .header.is-scrolled, .header.is-menu { background: rgba(var(--ink-rgb), .95); color: #fff; box-shadow: 0 1px 0 var(--line); }
 .header.is-scrolled { height: 62px; }
@@ -400,7 +401,7 @@ p { margin: 0; }
   body { font-size: 16px; }
   .header-phone span { display: none; }
   .header-phone { padding: 12px; }
-  .logo-text { font-size: 14px; max-width: 200px; }
+  .logo-text { font-size: 13px; max-width: 200px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .hero { padding-bottom: 60px; }
   .hero-media::after { background: linear-gradient(0deg, rgba(var(--ink-rgb), .97) 0%, rgba(var(--ink-rgb), .76) 45%, rgba(var(--ink-rgb), .4) 100%); }
   .eyebrow { font-size: 13px; letter-spacing: .1em; }
