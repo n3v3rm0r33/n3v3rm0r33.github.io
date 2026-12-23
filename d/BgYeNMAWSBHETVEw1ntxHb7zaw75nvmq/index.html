@@ -2,638 +2,311 @@
 
 
 
-
 <!doctype html>
 <html lang="uk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024">
-  <meta name="theme-color" content="#111212">
-  <meta property="og:title" content="АЛДІ — демо-концепт">
-  <meta property="og:description" content="вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="preview.jpg">
   <title>АЛДІ — автосервіс · Хмельницька · Демо-концепт</title>
+  <meta name="description" content="Ремонт двигуна, діагностика та ремонт. Хмельницький, Леся Курбаса, 2а.">
+  <meta name="theme-color" content="#111316">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="АЛДІ — демо-концепт">
+  <meta property="og:description" content="Ремонт двигуна, діагностика та ремонт. Хмельницький, Леся Курбаса, 2а.">
+  <meta property="og:image" content="preview.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  
-  <script src="assets/gallery.js" defer></script>
-  <script src="assets/reviews.js" defer></script>
+  <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>document.documentElement.classList.add('js')</script>
   
 </head>
-<body>
+<body data-design="race">
   <a class="skip" href="#main">Перейти до вмісту</a>
-  <aside data-demo><div class="demo-strip"><div class="container">Демо-концепт <span>Попередній перегляд</span></div></div></aside>
-  <header class="header container">
-    <a class="brand" href="#main" aria-label="АЛДІ — на початок">
-      АЛДІ<span>Автосервіс · Хмельницька</span>
-    </a>
-    <nav aria-label="Основна навігація">
-      <a href="#services">Послуги</a>
-      <a href="#photos">Фото</a>
-      <a href="#reviews">Відгуки</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
-    <a class="header-phone" href="tel:+380675825388">067 582 5388 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+  <header class="header" id="top">
+    <div class="container header-row">
+      <a class="logo " href="#top" aria-label="АЛДІ — на початок"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text"><b>АЛДІ</b></span></a>
+      <nav class="nav" id="nav" aria-label="Розділи сайту">
+        <a href="#services">Послуги</a>
+        <a href="#photos">Фото</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#faq">Питання</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a class="header-phone" href="tel:+380675825388" aria-label="Зателефонувати: 067 582 5388"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>067 582 5388</span></a>
+      <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="square" aria-hidden="true"></span><span>Автосервіс</span><span class="hero-place">Хмельницький / Леся Курбаса, 2а</span></p>
-        <h1 id="hero-title" style="--chars:5;--fit:2.368">АЛДІ<span class="period" aria-hidden="true">.</span></h1>
-        <p class="hero-statement">Ремонт і технічне обслуговування</p>
-        <p class="hero-description">вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024</p>
-        <div class="actions">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media"><img src="assets/photo-2.jpg" alt="АЛДІ" fetchpriority="high" decoding="async"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span class="hero-place">Автосервіс · Хмельницький</span></p>
+          <h1 class="hero-title is-short reveal" id="hero-title" style="--fit:3.937">АЛДІ<span class="period" aria-hidden="true">.</span></h1>
           
-            <a class="button primary cta" href="tel:+380675825388"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 3 4 1 1 5-3 2c2 3 3 4 6 6l2-3 5 1 1 4c-1 3-5 3-9 1S3 13 3 8c0-2 0-4 2-5Z"/></svg>Зателефонувати</a>
-          
-          <a class="button route secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9B%D0%B5%D1%81%D1%8F+%D0%9A%D1%83%D1%80%D0%B1%D0%B0%D1%81%D0%B0%2C+2%D0%B0%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+29024&amp;destination_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Прокласти маршрут <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <p class="hero-lead reveal">Ремонт двигуна, діагностика та ремонт. Хмельницький, Леся Курбаса, 2а.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-accent cta" href="tel:+380675825388"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+            <a class="btn btn-ghost" href="#booking">Записатися на ремонт</a>
+            
+          </div>
+          <ul class="chips reveal">
+            <li class="chip" data-status><span class="led" aria-hidden="true"></span><span data-status-text>ПН–ПТ 09:00–18:00, СБ 09:00–15:00</span></li>
+            <li class="chip"><span class="chip-star" aria-hidden="true">★</span><span><b>4,9</b> · 85 відгуків у Google</span></li>
+          </ul>
         </div>
-        <a class="hero-phone" href="tel:+380675825388">067 582 5388</a>
       </div>
-      <figure class="vehicle-frame photo-frame">
-        <div class="figure-top"><span>АЛДІ</span><span>Хмельницька</span></div>
-        
-          <img class="hero-photo" src="assets/photo-1.jpg" alt="АЛДІ" width="480" height="360" fetchpriority="high" decoding="async">
-        
-      </figure>
+      <div class="hero-stripe" aria-hidden="true"></div>
     </section>
 
-    
-      <div class="quick-facts container">
-        <div><span class="meta-label">ЗНАЙТИ НАС</span><p>вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024</p></div>
-        <div><span class="meta-label">ГРАФІК РОБОТИ</span>
-    <dl class="hours compact">
-      <div><dt>ПН–ПТ</dt><dd>09:00–18:00</dd></div><div><dt>СБ</dt><dd>09:00–15:00</dd></div><div><dt>НД</dt><dd>Зачинено</dd></div>
-    </dl>
-  </div>
-        
-          <a class="rating-link" href="#reviews">
-            <strong>4,9<span>/ 5</span></strong>
-            <span>85 відгуків <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7 10 10M7 17h10V7"/></svg></span>
-          </a>
-        
+    <section class="facts" aria-label="Коротко про сервіс">
+      <div class="container facts-grid" style="--n:3">
+        <div class="fact reveal"><span class="fact-num" data-count="4.9" data-decimals="1">4,9</span><span class="fact-label">середня оцінка у Google Maps</span></div><div class="fact reveal"><span class="fact-num" data-count="85" data-decimals="0">85</span><span class="fact-label">відгуків від клієнтів</span></div><div class="fact reveal"><span class="fact-num">6</span><span class="fact-label">днів на тиждень приймаємо авто</span></div>
       </div>
-    
+    </section>
 
-    
-      <section class="section container" id="photos" aria-labelledby="photos-title">
-        <div class="section-heading">
-          <h2 id="photos-title">Фото сервісу</h2>
-          <p class="section-intro" id="photos-help">Перемикайте фото стрілками. Натисніть на знімок, щоб відкрити повністю.</p>
-        </div>
-        
-        <div class="photos" role="region" tabindex="0" aria-label="Галерея фото сервісу" aria-describedby="photos-help">
-          
-            <figure class="gallery-slide is-active" id="photo-1" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-1" aria-label="Відкрити фото сервісу 1">
-                  <img src="assets/photo-1.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <span class="gallery-arrow is-disabled" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></span>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-2" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>1 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R741ePntR_3N_gNojxOCljg4wIrc5LFOdxqgYxTkCNIHvWeWmYNjWcSm8ncR_U7lRGUc1rDZvfpabhcbt7xNBa-b68hvBjkOnNk-xJvJfdoHtLfI9XS5Qb381sDqFk2Qopr99DUQ-sETQ5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-2" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-2" aria-label="Відкрити фото сервісу 2">
-                  <img src="assets/photo-2.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-3" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>2 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SqWrqLy7Z_HWUJtBTh3Immi8f6Hgpn8F7mHOa-m21c2lvcFH7GWU8a5I9oq08pfWuheTVRUmiQFXsGahEBT_hEToPjlJERw3Zf8JtaG25DhX4-aLUKkUw1baouJ71omYvDN1K6Rzq-t0yM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-3" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-3" aria-label="Відкрити фото сервісу 3">
-                  <img src="assets/photo-3.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-2" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-4" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>3 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ToY9XKTN0TMUfJToNJS4nrPDnAjzyLExhqiKpxBkDXjvtyFOw_92CAwLhjscda8Yw9Ax8Wm5zFGKq-UN57FxvSB9l2uTL_v2pp_Fl23vGmPLUoP1dxlhUP14DN_yamW5tVpgfTxklIoXwK" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-4" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-4" aria-label="Відкрити фото сервісу 4">
-                  <img src="assets/photo-4.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-3" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-5" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>4 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5FwxtJNxvrEvKJx6ou4NCW-JgndBDghaICh-HHSDWHWYwl1AumsmcauliIVcGxZiQ21xxFNB-sgUxRfuqk_-NNgos-Z0R7HMILuhqsHiDYLhqlZ1ZrSSlwl3efpsN14PEE6JbuT_RJn0" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-5" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-5" aria-label="Відкрити фото сервісу 5">
-                  <img src="assets/photo-5.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-4" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-6" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>5 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAD68KX6yp63eKQMojURR-s8nZABjyfKOGwhELMYdpyj6gBFwGxignt8NCFGA0dRuJcBWkRZ8vgK7DBKyFAG4Bczp-IxXM3f6eVgss-Ny8cLcM5QVi2mQ-4XpvysuimFP3Zj5Hpn9bcjn_" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-6" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-6" aria-label="Відкрити фото сервісу 6">
-                  <img src="assets/photo-6.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-5" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-7" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>6 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwRulOQbnwI3kOpPSd-LhakAyqnOlIzHU0baVr0uq-CNxRFyq2hmmR7dyAN5AsJZcmC-4B9lZKGoRdoymvA-pgLpHe95H5Aq4xNP8j7aZWTW4qz6UEQIWzbeV1bcGpcPyp-wtZkjVNpsQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-7" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-7" aria-label="Відкрити фото сервісу 7">
-                  <img src="assets/photo-7.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-6" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-8" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>7 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q7PvqogkkTGOUBbttkKaD-bPN867UTXQjjpm_RpcpGis4XBc0LPTC_TaR-nsiJ7gZeFIe3qrn_xRSiYOj58kV2S5dP5EMRrqg5QmbNiXZkj7hHzLAGlXMuIrYfVeZTj8pkdibCk4dcLKU" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-8" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-8" aria-label="Відкрити фото сервісу 8">
-                  <img src="assets/photo-8.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-7" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-9" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>8 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2TM_NSHXdxnMqwy7exDctXVkotEm5WP4HpDZicwnxqnRfqWh2QtqSe_2Z2oDSykApMOIbIS8eCM5GKbqmF2RdDPKgAqlJWaTbZi5sbJjF8n4nS2_ZoI2lqEtS62AZMeluJrLa4UA6qUxI" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-9" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-9" aria-label="Відкрити фото сервісу 9">
-                  <img src="assets/photo-9.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-8" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <a class="gallery-arrow" href="#photo-10" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></a>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>9 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7Qm-VG09BVopSbx6UWMGtdkym-3w_cXomNOSyxaO3ZROPlZkoLpcZ18f8DBSRLEGcABsfTEgoYl5_BpuojDUWoacW2T2SbuvDV29fMLzBNHI6EQpxhQU8vTkzl11MAXM-DgTtS2m0tBQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-            <figure class="gallery-slide" id="photo-10" tabindex="-1">
-              <div class="gallery-media">
-                <button class="photo-link" type="button" popovertarget="photo-view-10" aria-label="Відкрити фото сервісу 10">
-                  <img src="assets/photo-10.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-                </button>
-                <div class="gallery-controls">
-  
-  
-    <a class="gallery-arrow" href="#photo-9" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></a>
-  
-  
-  
-    <span class="gallery-arrow is-disabled" aria-hidden="true"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></span>
-  </div>
-              </div>
-              
-                <figcaption class="gallery-position">
-                  <span>10 / 10</span>
-                  
-                  <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QChpZDispKZsEylHSeQXE4EmE4bBmyjblSM3kqANUirqhlgauCXf1FThw4j78pxoOFPiaUXOyNYPx2HA4bsqd8_wrY3WO1zUb8z5SDECUIwFmONisywYB2pthhbvKEhJkMhS9OCGtCZm4" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-                </figcaption>
-              
-            </figure>
-          
-        </div>
-        
-          <div class="photo-viewer" id="photo-view-1" data-photo-index="0" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-1" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-1.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R741ePntR_3N_gNojxOCljg4wIrc5LFOdxqgYxTkCNIHvWeWmYNjWcSm8ncR_U7lRGUc1rDZvfpabhcbt7xNBa-b68hvBjkOnNk-xJvJfdoHtLfI9XS5Qb381sDqFk2Qopr99DUQ-sETQ5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото" disabled><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-2" data-photo-index="1" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-2" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-2.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SqWrqLy7Z_HWUJtBTh3Immi8f6Hgpn8F7mHOa-m21c2lvcFH7GWU8a5I9oq08pfWuheTVRUmiQFXsGahEBT_hEToPjlJERw3Zf8JtaG25DhX4-aLUKkUw1baouJ71omYvDN1K6Rzq-t0yM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-3" data-photo-index="2" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-3" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-3.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ToY9XKTN0TMUfJToNJS4nrPDnAjzyLExhqiKpxBkDXjvtyFOw_92CAwLhjscda8Yw9Ax8Wm5zFGKq-UN57FxvSB9l2uTL_v2pp_Fl23vGmPLUoP1dxlhUP14DN_yamW5tVpgfTxklIoXwK" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-4" data-photo-index="3" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-4" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-4.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5FwxtJNxvrEvKJx6ou4NCW-JgndBDghaICh-HHSDWHWYwl1AumsmcauliIVcGxZiQ21xxFNB-sgUxRfuqk_-NNgos-Z0R7HMILuhqsHiDYLhqlZ1ZrSSlwl3efpsN14PEE6JbuT_RJn0" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-5" data-photo-index="4" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-5" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-5.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAD68KX6yp63eKQMojURR-s8nZABjyfKOGwhELMYdpyj6gBFwGxignt8NCFGA0dRuJcBWkRZ8vgK7DBKyFAG4Bczp-IxXM3f6eVgss-Ny8cLcM5QVi2mQ-4XpvysuimFP3Zj5Hpn9bcjn_" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-6" data-photo-index="5" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-6" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-6.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwRulOQbnwI3kOpPSd-LhakAyqnOlIzHU0baVr0uq-CNxRFyq2hmmR7dyAN5AsJZcmC-4B9lZKGoRdoymvA-pgLpHe95H5Aq4xNP8j7aZWTW4qz6UEQIWzbeV1bcGpcPyp-wtZkjVNpsQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-7" data-photo-index="6" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-7" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-7.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q7PvqogkkTGOUBbttkKaD-bPN867UTXQjjpm_RpcpGis4XBc0LPTC_TaR-nsiJ7gZeFIe3qrn_xRSiYOj58kV2S5dP5EMRrqg5QmbNiXZkj7hHzLAGlXMuIrYfVeZTj8pkdibCk4dcLKU" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-8" data-photo-index="7" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-8" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-8.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2TM_NSHXdxnMqwy7exDctXVkotEm5WP4HpDZicwnxqnRfqWh2QtqSe_2Z2oDSykApMOIbIS8eCM5GKbqmF2RdDPKgAqlJWaTbZi5sbJjF8n4nS2_ZoI2lqEtS62AZMeluJrLa4UA6qUxI" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-9" data-photo-index="8" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-9" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-9.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7Qm-VG09BVopSbx6UWMGtdkym-3w_cXomNOSyxaO3ZROPlZkoLpcZ18f8DBSRLEGcABsfTEgoYl5_BpuojDUWoacW2T2SbuvDV29fMLzBNHI6EQpxhQU8vTkzl11MAXM-DgTtS2m0tBQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-          <div class="photo-viewer" id="photo-view-10" data-photo-index="9" popover role="dialog" aria-label="АЛДІ">
-            <button class="photo-close" type="button" popovertarget="photo-view-10" popovertargetaction="hide" aria-label="Закрити фото" autofocus><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-            <img src="assets/photo-10.jpg" alt="АЛДІ" width="480" height="360" loading="lazy" decoding="async">
-            
-              <p class="gallery-position">
-                
-                <a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QChpZDispKZsEylHSeQXE4EmE4bBmyjblSM3kqANUirqhlgauCXf1FThw4j78pxoOFPiaUXOyNYPx2HA4bsqd8_wrY3WO1zUb8z5SDECUIwFmONisywYB2pthhbvKEhJkMhS9OCGtCZm4" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a>
-              </p>
-            
-            
-              <div class="photo-viewer-controls">
-                <button class="photo-viewer-arrow" type="button" data-step="-1" aria-label="Попереднє фото"><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-                <button class="photo-viewer-arrow" type="button" data-step="1" aria-label="Наступне фото" disabled><svg class="" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-              </div>
-            
-          </div>
-        
-        
-        <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Переглянути фото в джерелі <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-      </section>
-    
-
-    
-      <section class="section container" id="services" aria-labelledby="services-title">
-        <div class="section-heading">
-          <p class="eyebrow">01 / РОБОТИ СЕРВІСУ</p>
-          <h2 id="services-title">Послуги</h2>
+    <section class="section tone-paper services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Послуги</p>
+          <h2 class="section-title" id="services-title">Що робимо</h2>
           <p class="section-intro">Послуги взято з назви картки Google Maps і відгуків клієнтів.</p>
         </div>
-        <div class="service-grid">
+        <div class="services n-4">
           
-            <article class="service-card"><h3>Ремонт двигуна</h3>
-              <p>Комплекс робіт з відновлення працездатності та усунення несправностей силового агрегату автомобіля.</p>
-              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Діагностика</h3>
-              <p>Перевірка стану систем та вузлів транспортного засобу для виявлення прихованих дефектів.</p>
-              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Ремонт</h3>
-              <p>Усунення несправностей та відновлення пошкоджених деталей чи систем автомобіля.</p>
-              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-            <article class="service-card"><h3>Заміна колеса</h3>
-              <p>Демонтаж пошкодженого колеса та встановлення нового чи відремонтованого.</p>
-              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </article>
-          
-        </div>
-        
-      </section>
-    
-
-    
-
-    
-      <section class="section container reviews-section" id="reviews" aria-labelledby="reviews-title">
-        <div class="section-heading"><p class="eyebrow">03 / ДОСВІД КЛІЄНТІВ</p><h2 id="reviews-title">Відгуки наших клієнтів</h2></div>
-        
-        <div class="review-layout">
-          <div class="rating-summary">
-            <div class="rating-score">
-              <div class="rating-number">4,9<span>/5</span></div>
-              <span class="stars" role="img" aria-label="Оцінка 4,9 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(4 * (1em + 2px) + 0.807em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 18h16l5 6h5v12h-6l-3 3H17l-5-5H8V24h6zM18 18v-6M28 18v-6M15 12h16"/><circle cx="24" cy="29" r="3"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">01</span>
+              <h3>Ремонт двигуна</h3>
+              <p>Відновлення працездатності та герметичності силового агрегату шляхом усунення несправностей.</p>
+              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном</a>
             </div>
-            <p>85 відгуків</p>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Оцінка в Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          <div class="review-list">
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Заїхав з проблемоє вібрація при роботі двигуна.. При огляді найшли проблему &#34;верхня подушка&#34; Година часу і все стало на свої місця.. швидко підібрали, бистро доставили, та зробили. Залишився задоволений. Якісно, швидко, щей кавою напоїли з печевом))) РЕКОМЕНДУЮ!!!</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Дуже задоволений обслуговуванням. Усе зробили швидко, якісно та без зайвих нав’язувань. Майстри привітні й добре знаються на своїй справі. Однозначно рекомендую!</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
-              <article class="review-card">
-                <div class="review-person">
-                  <span class="review-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
-                  <div><span class="review-person-label">Клієнт Google Maps</span><span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-row"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span><span class="stars-row stars-on" style="width:calc(5 * (1em + 2px) + 0.000em)"><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg><svg class="star is-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span></span></div>
-                </div>
-                
-                <p class="review-text">Швидко, чітко і без зайвих накруток. Майстри розібралися в проблемі з першого разу, ціни адекватні, авто їде як треба. Рекомендую!</p>
-                <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              </article>
-            
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M12 25l6-7 5 5 5-8 8 10M18 40h12M24 34v6"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">02</span>
+              <h3>Діагностика</h3>
+              <p>Перевірка технічного стану транспортного засобу та виявлення прихованих дефектів.</p>
+              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M41 13l-7 7-6-6 7-7a11 11 0 0 0-14 14L7 35a4 4 0 0 0 6 6l14-14a11 11 0 0 0 14-14z"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">03</span>
+              <h3>Ремонт</h3>
+              <p>Комплекс робіт з відновлення пошкоджених вузлів та деталей автомобіля.</p>
+              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><path d="M24 7v4M24 37v4M7 24h4M37 24h4"/><circle cx="24" cy="24" r="2"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">04</span>
+              <h3>Заміна колеса</h3>
+              <p>Демонтаж пошкодженого колеса та встановлення справного у зборі.</p>
+              <a class="text-link service-phone" href="tel:+380675825388">Ціну уточнюйте за телефоном</a>
+            </div>
+          </article>
+        </div>
+        <div class="services-more reveal">
+          <p><b>Не знайшли свою послугу?</b> Опишіть задачу телефоном і уточніть вартість та час.</p>
+          <a class="btn btn-dark" href="tel:+380675825388">067 582 5388</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="why" aria-labelledby="why-title">
+      <div class="container why">
+        <div class="why-intro">
+          <p class="kicker">Чому до нас їдуть</p>
+          <h2 class="section-title" id="why-title">Про нас кажуть клієнти</h2>
+          <p class="section-intro">Нічого не вигадуємо: кожен пункт — дослівна цитата з відгуку в Google Maps.</p>
+          <figure class="why-photo reveal"><img src="assets/photo-4.jpg" alt="АЛДІ" loading="lazy" decoding="async"></figure>
+        </div>
+        <ol class="why-list">
+          <li class="why-item reveal"><h3>Високий професіоналізм</h3><blockquote>«Дякую команді за багаторічну надійність та високий професіоналізм!»</blockquote></li><li class="why-item reveal"><h3>Оперативна робота</h3><blockquote>«Заїхав поміняти колесо все оперативно зробили, і заплатив не дорого, всім рекомендую»</blockquote></li><li class="why-item reveal"><h3>Привітний персонал</h3><blockquote>«Алді-Авто має привітний персонал, який іде на зустріч клієнту.»</blockquote></li>
+          
+        </ol>
+      </div>
+    </section>
+
+    <section class="section tone-ink" id="photos" aria-labelledby="photos-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Фото</p>
+          <h2 class="section-title" id="photos-title">Фото сервісу</h2>
+          <p class="section-intro">Натисніть на знімок, щоб відкрити повністю.</p>
+        </div>
+        <div class="gallery">
+          <div class="gallery-row" style="--sum:3.675">
+            <figure class="gallery-slide" style="--r:0.842"><button class="shot" type="button" aria-label="Відкрити фото 1"><img src="assets/photo-1.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R741ePntR_3N_gNojxOCljg4wIrc5LFOdxqgYxTkCNIHvWeWmYNjWcSm8ncR_U7lRGUc1rDZvfpabhcbt7xNBa-b68hvBjkOnNk-xJvJfdoHtLfI9XS5Qb381sDqFk2Qopr99DUQ-sETQ5" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:1.333"><button class="shot" type="button" aria-label="Відкрити фото 2"><img src="assets/photo-2.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SqWrqLy7Z_HWUJtBTh3Immi8f6Hgpn8F7mHOa-m21c2lvcFH7GWU8a5I9oq08pfWuheTVRUmiQFXsGahEBT_hEToPjlJERw3Zf8JtaG25DhX4-aLUKkUw1baouJ71omYvDN1K6Rzq-t0yM" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 3"><img src="assets/photo-3.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ToY9XKTN0TMUfJToNJS4nrPDnAjzyLExhqiKpxBkDXjvtyFOw_92CAwLhjscda8Yw9Ax8Wm5zFGKq-UN57FxvSB9l2uTL_v2pp_Fl23vGmPLUoP1dxlhUP14DN_yamW5tVpgfTxklIoXwK" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 4"><img src="assets/photo-4.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S5FwxtJNxvrEvKJx6ou4NCW-JgndBDghaICh-HHSDWHWYwl1AumsmcauliIVcGxZiQ21xxFNB-sgUxRfuqk_-NNgos-Z0R7HMILuhqsHiDYLhqlZ1ZrSSlwl3efpsN14PEE6JbuT_RJn0" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure>
+          </div><div class="gallery-row" style="--sum:3.416">
+            <figure class="gallery-slide" style="--r:1.333"><button class="shot" type="button" aria-label="Відкрити фото 5"><img src="assets/photo-5.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RAD68KX6yp63eKQMojURR-s8nZABjyfKOGwhELMYdpyj6gBFwGxignt8NCFGA0dRuJcBWkRZ8vgK7DBKyFAG4Bczp-IxXM3f6eVgss-Ny8cLcM5QVi2mQ-4XpvysuimFP3Zj5Hpn9bcjn_" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:1.333"><button class="shot" type="button" aria-label="Відкрити фото 6"><img src="assets/photo-6.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SwRulOQbnwI3kOpPSd-LhakAyqnOlIzHU0baVr0uq-CNxRFyq2hmmR7dyAN5AsJZcmC-4B9lZKGoRdoymvA-pgLpHe95H5Aq4xNP8j7aZWTW4qz6UEQIWzbeV1bcGpcPyp-wtZkjVNpsQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 7"><img src="assets/photo-7.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q7PvqogkkTGOUBbttkKaD-bPN867UTXQjjpm_RpcpGis4XBc0LPTC_TaR-nsiJ7gZeFIe3qrn_xRSiYOj58kV2S5dP5EMRrqg5QmbNiXZkj7hHzLAGlXMuIrYfVeZTj8pkdibCk4dcLKU" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure>
+          </div><div class="gallery-row" style="--sum:3.416">
+            <figure class="gallery-slide" style="--r:0.75"><button class="shot" type="button" aria-label="Відкрити фото 8"><img src="assets/photo-8.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T2TM_NSHXdxnMqwy7exDctXVkotEm5WP4HpDZicwnxqnRfqWh2QtqSe_2Z2oDSykApMOIbIS8eCM5GKbqmF2RdDPKgAqlJWaTbZi5sbJjF8n4nS2_ZoI2lqEtS62AZMeluJrLa4UA6qUxI" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:1.333"><button class="shot" type="button" aria-label="Відкрити фото 9"><img src="assets/photo-9.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T7Qm-VG09BVopSbx6UWMGtdkym-3w_cXomNOSyxaO3ZROPlZkoLpcZ18f8DBSRLEGcABsfTEgoYl5_BpuojDUWoacW2T2SbuvDV29fMLzBNHI6EQpxhQU8vTkzl11MAXM-DgTtS2m0tBQ" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure><figure class="gallery-slide" style="--r:1.333"><button class="shot" type="button" aria-label="Відкрити фото 10"><img src="assets/photo-10.jpg" alt="АЛДІ" loading="lazy" decoding="async"></button><figcaption hidden><a href="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QChpZDispKZsEylHSeQXE4EmE4bBmyjblSM3kqANUirqhlgauCXf1FThw4j78pxoOFPiaUXOyNYPx2HA4bsqd8_wrY3WO1zUb8z5SDECUIwFmONisywYB2pthhbvKEhJkMhS9OCGtCZm4" translate="no" target="_blank" rel="noopener noreferrer">Публічне фото картки Google Maps</a></figcaption></figure>
           </div>
         </div>
-        
-      </section>
-    
+        <p class="gallery-more"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Переглянути фото в джерелі</a></p>
+      </div>
+    </section>
 
-    <section class="contacts-band" id="contacts" aria-labelledby="contacts-title">
-      <div class="section container">
-        <div class="section-heading"><p class="eyebrow">04 / КОНТАКТИ</p><h2 id="contacts-title">вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024</h2></div>
-        <div class="contact-layout">
-          <div class="contact-details">
-            <address>вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024<br>Хмельницька</address>
-            <a class="contact-phone" href="tel:+380675825388">067 582 5388 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    <section class="section tone-paper" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews-head">
+          <div class="score reveal"><span class="score-num">4,9</span><span class="stars" role="img" aria-label="Оцінка 4,9 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:98.0%">★★★★★</span></span><span class="score-label">85 відгуків у Google Maps</span></div>
+          <div><p class="kicker">Відгуки</p><h2 class="section-title" id="reviews-title">Що пишуть клієнти</h2></div>
+        </div>
+        <div class="reviews">
+          <article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
             
-    <dl class="hours">
-      <div><dt>ПН–ПТ</dt><dd>09:00–18:00</dd></div><div><dt>СБ</dt><dd>09:00–15:00</dd></div><div><dt>НД</dt><dd>Зачинено</dd></div>
-    </dl>
-  
-            <a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          
-            <div class="map-frame">
-              <iframe src="https://maps.google.com/maps?q=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9B%D0%B5%D1%81%D1%8F+%D0%9A%D1%83%D1%80%D0%B1%D0%B0%D1%81%D0%B0%2C+2%D0%B0%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+29024&amp;output=embed&amp;hl=uk&amp;z=16" title="Інтерактивна мапа · АЛДІ" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
-              
-            </div>
+            <p class="review-text">Заїхав з проблемоє вібрація при роботі двигуна.. При огляді найшли проблему &#34;верхня подушка&#34; Година часу і все стало на свої місця.. швидко підібрали, бистро доставили, та зробили. Залишився задоволений. Якісно, швидко, щей кавою напоїли з печевом))) РЕКОМЕНДУЮ!!!</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article><article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
+            
+            <p class="review-text">Дуже задоволений обслуговуванням. Усе зробили швидко, якісно та без зайвих нав’язувань. Майстри привітні й добре знаються на своїй справі. Однозначно рекомендую!</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article><article class="review-card reveal">
+            <span class="stars" role="img" aria-label="Оцінка 5 із 5"><span class="stars-off" aria-hidden="true">★★★★★</span><span class="stars-on" aria-hidden="true" style="width:100.0%">★★★★★</span></span>
+            
+            <p class="review-text">Швидко, чітко і без зайвих накруток. Майстри розібралися в проблемі з першого разу, ціни адекватні, авто їде як треба. Рекомендую!</p>
+            <footer class="review-person"><span class="review-avatar" aria-hidden="true">G</span><span><span class="review-person-label">Клієнт Google Maps</span>
+              <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Google Maps</a></span></footer>
+          </article>
+        </div>
+        <p class="reviews-links"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Усі відгуки в Google Maps</a></p>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div>
+          <p class="kicker">Часті запитання</p>
+          <h2 class="section-title" id="faq-title">Відповіді без дзвінка</h2>
+          <p class="section-intro">Ціна, запис, графік і адреса: усе, про що зазвичай питають телефоном.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Скільки коштуватиме ремонт?</summary>
+            <p>Залежить від авто й роботи. Напишіть у формі запису марку, рік і що турбує, тоді вартість можна уточнити ще до приїзду.</p>
+            <a class="text-link" href="#booking">Описати задачу</a>
+          </details>
+          <details class="faq-item">
+            <summary>Як записатися?</summary>
+            <p>Оберіть зручний день і час у формі, сайт сам складе повідомлення. Лишиться надіслати його у Viber.</p>
+            <a class="text-link" href="#booking">Записатися</a>
+          </details>
+          <details class="faq-item">
+            <summary>Коли ви працюєте?</summary>
+            <p>ПН–ПТ 09:00–18:00, СБ 09:00–15:00, НД зачинено. У святкові дні графік може відрізнятися.</p>
+            
+          </details>
+          <details class="faq-item">
+            <summary>Де ви знаходитесь?</summary>
+            <p>вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024</p>
+            <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9B%D0%B5%D1%81%D1%8F+%D0%9A%D1%83%D1%80%D0%B1%D0%B0%D1%81%D0%B0%2C+2%D0%B0%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+29024&amp;destination_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Прокласти маршрут</a>
+          </details>
+          <details class="faq-item">
+            <summary>Що ви робите?</summary>
+            <p>Ремонт двигуна, діагностика, ремонт, заміна колеса. Не знайшли свого? Напишіть, що турбує.</p>
+            
+          </details>
+          <details class="faq-item">
+            <summary>Де почекати, поки роблять авто?</summary>
+            <p>Клієнт у відгуку на Google Maps пише:</p><blockquote>«щей кавою напоїли з печевом»</blockquote>
+            
+            
+          </details>
           
         </div>
       </div>
     </section>
 
-    
-      <section class="section container final-cta" aria-labelledby="cta-title">
-        <p class="eyebrow">ТЕЛЕФОН СЕРВІСУ</p>
-        <h2 id="cta-title">Зателефонуйте нам</h2>
-        <div><p>Уточніть доступні роботи, вартість<br>і час приїзду.</p><a class="button primary" href="tel:+380675825388">Зателефонувати <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-      </section>
-    
+    <section class="section tone-accent" id="booking" aria-labelledby="booking-title">
+      <div class="container booking">
+        <div class="booking-text">
+          <p class="kicker">Запис</p>
+          <h2 class="section-title" id="booking-title">Запишіться за хвилину</h2>
+          <p>Оберіть послугу й зручний час, і сайт складе повідомлення. Надішліть його у Viber або просто зателефонуйте.</p>
+          <a class="booking-phone" href="tel:+380675825388">067 582 5388</a>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <fieldset class="field"><legend>Послуга</legend><div class="pills">
+            <label><input type="checkbox" name="service" value="Ремонт двигуна"><span>Ремонт двигуна</span></label><label><input type="checkbox" name="service" value="Діагностика"><span>Діагностика</span></label><label><input type="checkbox" name="service" value="Ремонт"><span>Ремонт</span></label><label><input type="checkbox" name="service" value="Заміна колеса"><span>Заміна колеса</span></label>
+          </div></fieldset>
+          <label class="field"><span>Авто</span><input type="text" name="car" placeholder="Марка, модель, рік" autocomplete="off"></label>
+          <div class="field-row">
+            <label class="field"><span>Зручний день</span><select name="day"><option value="">Будь-який найближчий</option></select></label>
+            <label class="field"><span>Зручний час</span><select name="time"><option value="">Будь-який</option><option>зранку</option><option>вдень</option><option>ближче до вечора</option></select></label>
+          </div>
+          <label class="field"><span>Що турбує? <small>(необов’язково)</small></span><textarea name="note" rows="2" placeholder="Наприклад: стукає спереду справа на ямах"></textarea></label>
+          <div class="message" aria-live="polite"><span class="message-label">Ваше повідомлення</span><p id="message">Добрий день! Хочу записатися на СТО.</p></div>
+          <div class="booking-actions">
+            <a class="btn btn-light" id="send" href="viber://chat?number=%2B380675825388">Скопіювати й відкрити Viber</a>
+            <a class="btn btn-outline" href="tel:+380675825388">Зателефонувати</a>
+          </div>
+          <p class="toast" id="toast" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section tone-dark" id="contacts" aria-labelledby="contacts-title">
+      <div class="container contacts">
+        <div class="contact-details">
+          <p class="kicker">Контакти</p>
+          <h2 class="section-title" id="contacts-title">Як нас знайти</h2>
+          <dl class="contact-list">
+            <div><dt>Адреса</dt><dd><span class="contact-address">вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024</span></dd></div>
+            <div><dt>Телефон</dt><dd><a class="contact-phone" href="tel:+380675825388">067 582 5388</a></dd></div>
+          </dl>
+          <div class="hours">
+            <div class="hours-head"><h3>Графік роботи</h3><span class="hours-status" data-status hidden><span class="led" aria-hidden="true"></span><span data-status-text></span></span></div>
+            <table><tbody>
+              <tr data-day="1"><th scope="row">Понеділок</th><td>09:00–18:00</td></tr><tr data-day="2"><th scope="row">Вівторок</th><td>09:00–18:00</td></tr><tr data-day="3"><th scope="row">Середа</th><td>09:00–18:00</td></tr><tr data-day="4"><th scope="row">Четвер</th><td>09:00–18:00</td></tr><tr data-day="5"><th scope="row">Пʼятниця</th><td>09:00–18:00</td></tr><tr data-day="6"><th scope="row">Субота</th><td>09:00–15:00</td></tr><tr data-day="0"><th scope="row">Неділя</th><td class="is-off">Зачинено</td></tr>
+              
+            </tbody></table>
+            <p class="hours-note">У святкові дні графік може відрізнятися, краще уточнити телефоном.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-accent route" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9B%D0%B5%D1%81%D1%8F+%D0%9A%D1%83%D1%80%D0%B1%D0%B0%D1%81%D0%B0%2C+2%D0%B0%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+29024&amp;destination_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Прокласти маршрут</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE&amp;query_place_id=ChIJY9QSIW4HMkcRbXZQqHGhU9k" target="_blank" rel="noopener noreferrer">Відкрити в Google Maps</a>
+          </div>
+        </div>
+        <div class="contact-map">
+          <div class="map"><iframe src="https://maps.google.com/maps?q=%D0%A2%D0%9E%D0%92+%D0%90%D0%9B%D0%94%D0%86+-+%D0%90%D0%B2%D1%82%D0%BE%2C+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9B%D0%B5%D1%81%D1%8F+%D0%9A%D1%83%D1%80%D0%B1%D0%B0%D1%81%D0%B0%2C+2%D0%B0%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9%2C+%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C+29024&amp;output=embed&amp;hl=uk&amp;z=16" title="Інтерактивна мапа · АЛДІ" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+          
+          
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer-top"><span class="footer-brand">АЛДІ<span class="period" aria-hidden="true">.</span></span><a href="#main">На початок <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></a></div>
+    <div class="container footer-row">
+      <a class="logo footer-brand" href="#top" aria-label="АЛДІ — на початок"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text"><b>АЛДІ</b></span></a>
+      <p>вулиця Леся Курбаса, 2а, Хмельницький, Хмельницька область, 29024 · <a href="tel:+380675825388">067 582 5388</a></p>
       <p class="disclaimer">Демо-концепт сайту для «АЛДІ». Підготовлено як пропозицію. Видалимо за першим проханням.</p>
     </div>
   </footer>
-  
-    <div class="mobile-call"><a class="button primary" href="tel:+380675825388"><span>Зателефонувати</span><span>067 582 5388 <svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div>
-  
+
+  <a class="callbar" href="tel:+380675825388"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Перегляд фото" hidden>
+    <button class="lb-close" type="button" data-lb="close" aria-label="Закрити">×</button>
+    <button class="lb-arrow lb-prev" type="button" data-lb="prev" aria-label="Попереднє фото">‹</button>
+    <figure><img id="lb-image" src="assets/photo-1.jpg" alt=""><figcaption><span id="lb-count"></span> <span id="lb-credit"></span></figcaption></figure>
+    <button class="lb-arrow lb-next" type="button" data-lb="next" aria-label="Наступне фото">›</button>
+  </div>
+  <script type="application/json" id="week">[[540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 900], null]</script>
+  <script src="assets/site.js"></script>
 </body>
 </html>
