@@ -542,3 +542,7 @@ p { margin: 0; }
   [data-design="race"] .hero-media img { object-position: 72% 50%; }
   [data-design="race"] .hero-media::after { background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .5) 38%, rgba(255, 255, 255, .86) 62%, #fff 100%); }
 }
+
+/* виділені послуги в картці «Ремонт ходової частини» */
+.service-extra { list-style: none; margin: 14px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-extra li { padding: 8px 14px; border-radius: 10px; background: #e3262f; color: #fff; font-weight: 700; font-size: 16px; line-height: 1.3; }

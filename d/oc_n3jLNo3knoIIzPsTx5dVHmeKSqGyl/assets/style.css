@@ -490,3 +490,7 @@ p { margin: 0; }
 
 /* фасад із вивісками: притемнити, щоб назва читалась */
 [data-design="race"] .hero-media img { filter: brightness(.62) saturate(.8); object-position: 50% 40%; }
+
+/* виділені послуги в картці «Ремонт ходової частини» */
+.service-extra { list-style: none; margin: 14px 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.service-extra li { padding: 8px 14px; border-radius: 10px; background: #e3262f; color: #fff; font-weight: 700; font-size: 16px; line-height: 1.3; }
