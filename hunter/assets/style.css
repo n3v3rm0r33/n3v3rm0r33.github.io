@@ -169,7 +169,7 @@ p { margin: 0; }
 
 /* вертикальне фото: праворуч на всю висоту, без сильного збільшення */
 @media (min-width: 901px) {
-  .hero-side .hero-media { inset: 0 0 0 auto; width: 54%; }
+  .hero-side .hero-media { inset: 0 0 0 auto; width: 54%; overflow: hidden; }
   .hero-side .hero-media::after { background: linear-gradient(90deg, var(--ink) 0%, rgba(var(--ink-rgb), .55) 34%, rgba(var(--ink-rgb), .12) 75%), linear-gradient(0deg, rgba(var(--ink-rgb), .85) 0%, transparent 32%), linear-gradient(180deg, rgba(var(--ink-rgb), .8) 0%, transparent 22%); }
 }
 
