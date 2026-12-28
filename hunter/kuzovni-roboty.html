@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://n3v3rm0r33.github.io/hunter/assets/robota-kuzov.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}}</script>
 </head>
@@ -118,7 +118,7 @@
           <p class="kicker">Послуга</p>
           <h2 class="section-title" id="zvariuvalni-roboty-title">Зварювальні роботи</h2>
           <p class="section-intro">Відновлюємо метал там, де він прогнив, тріснув або постраждав від удару.</p>
-          <figure class="why-photo reveal"><img src="assets/robota-stakan.jpg" alt="Зварювання опори амортизатора" loading="lazy" decoding="async"></figure>
+          <figure class="why-photo reveal"><img src="https://images.unsplash.com/photo-1743314777689-1bb71ae148ca?w=1000&amp;h=750&amp;q=70&amp;auto=format&amp;fit=crop" alt="Майстер зачищає метал під авто" loading="lazy" decoding="async"></figure>
         </div>
         <ol class="why-list">
           <li class="why-item reveal"><h3>Оцінюємо метал</h3><p>Дивимось, скільки здорового металу лишилось і що треба замінити.</p></li>
@@ -135,7 +135,7 @@
           <p class="kicker">Послуга</p>
           <h2 class="section-title" id="rykhtuvannia-title">Рихтування авто</h2>
           <p class="section-intro">Повертаємо кузову форму після вмʼятин і ДТП та готуємо деталі до фарбування.</p>
-          <figure class="why-photo reveal"><img src="assets/robota-kuzov-do.jpg" alt="Авто на початку кузовного ремонту" loading="lazy" decoding="async"></figure>
+          <figure class="why-photo reveal"><img src="assets/robota-audi.jpg" alt="Рихтування Audi A4 на СТО «Hunter»" loading="lazy" decoding="async"></figure>
         </div>
         <ol class="why-list">
           <li class="why-item reveal"><h3>Оцінюємо пошкодження</h3><p>Дивимось, які деталі можна відновити, а які дешевше замінити.</p></li>
@@ -169,7 +169,7 @@
           <p class="kicker">Послуга</p>
           <h2 class="section-title" id="poliruvannia-title">Полірування авто</h2>
           <p class="section-intro">Прибираємо «павутинку» й дрібні подряпини та повертаємо лаку блиск і глибину кольору.</p>
-          <figure class="why-photo reveal"><img src="assets/robota-krylo.jpg" alt="Блиск лаку на пофарбованій деталі" loading="lazy" decoding="async"></figure>
+          <figure class="why-photo reveal"><img src="https://images.unsplash.com/photo-1708805282706-f44730b7e527?w=1000&amp;h=750&amp;q=70&amp;auto=format&amp;fit=crop" alt="Майстер полірує чорний кузов" loading="lazy" decoding="async"></figure>
         </div>
         <ol class="why-list">
           <li class="why-item reveal"><h3>Миємо та оглядаємо</h3><p>Дивимось стан лаку й глибину подряпин.</p></li>
@@ -227,26 +227,37 @@
         <div class="booking-text">
           <p class="kicker">Запис</p>
           <h2 class="section-title" id="booking-title">Запишіться за хвилину</h2>
-          <p>Оберіть послугу й зручний час, і сайт складе повідомлення. Надішліть його у Viber або просто зателефонуйте.</p>
+          <p>Залиште контакт і оберіть, як вам зручніше поговорити. Майстер сам звʼяжеться з вами.</p>
           <a class="booking-phone" href="tel:+380966745225">096 674 5225</a>
         </div>
         <form class="booking-form" id="booking-form" novalidate>
           <fieldset class="field"><legend>Послуга</legend><div class="pills">
             <label><input type="checkbox" name="service" value="Зварювальні роботи"><span>Зварювальні роботи</span></label><label><input type="checkbox" name="service" value="Рихтування авто"><span>Рихтування авто</span></label><label><input type="checkbox" name="service" value="Фарбування авто"><span>Фарбування авто</span></label><label><input type="checkbox" name="service" value="Полірування авто"><span>Полірування авто</span></label>
           </div></fieldset>
-          <label class="field"><span>Авто</span><input type="text" name="car" placeholder="Марка, модель, рік" autocomplete="off"></label>
           <div class="field-row">
-            <label class="field"><span>Зручний день</span><select name="day"><option value="">Будь-який найближчий</option></select></label>
-            <label class="field"><span>Зручний час</span><select name="time"><option value="">Будь-який</option><option>зранку</option><option>вдень</option><option>ближче до вечора</option></select></label>
+            <label class="field"><span>Імʼя</span><input type="text" name="name" placeholder="Як до вас звертатися" autocomplete="name"></label>
+            <label class="field"><span>Телефон</span><input type="tel" name="phone" placeholder="0XX XXX XX XX" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error"></label>
           </div>
-          <label class="field"><span>Що турбує? <small>(необов’язково)</small></span><textarea name="note" rows="2" placeholder="Наприклад: вмʼятина на задніх дверях"></textarea></label>
-          <div class="message" aria-live="polite"><span class="message-label">Ваше повідомлення</span><p id="message">Добрий день! Хочу записатися на СТО.</p></div>
-          <div class="booking-actions">
-            <a class="btn btn-light" id="send" href="viber://chat?number=%2B380966745225">Скопіювати й відкрити Viber</a>
-            <a class="btn btn-outline" href="tel:+380966745225">Зателефонувати</a>
+          <p class="field-error" id="phone-error" role="alert" hidden>Вкажіть номер телефону, наприклад 067 123 45 67.</p>
+          <fieldset class="field"><legend>Як з вами звʼязатися</legend><div class="pills">
+            <label><input type="radio" name="way" value="Телефонний дзвінок" checked><span>Телефонний дзвінок</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="WhatsApp"><span>WhatsApp</span></label>
+          </div></fieldset>
+          <div class="field-row">
+            <label class="field"><span>Бажаний день</span><select name="day"><option value="">Найближчий</option></select></label>
+            <label class="field"><span>Бажаний час</span><select name="time"><option value="">Будь-коли</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:30</option></select></label>
           </div>
-          <p class="toast" id="toast" role="status"></p>
+          <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Марка, рік і що потрібно. Наприклад: вмʼятина на задніх дверях"></textarea></label>
+          <div class="booking-actions"><button class="btn btn-light" type="submit">Записатися</button></div>
         </form>
+        <div class="booking-form booking-done" id="booking-done" tabindex="-1" hidden>
+          <h3>Заявку заповнено</h3>
+          <p id="booking-summary"></p>
+          <p class="demo-note"><b>Демо-версія:</b> заявка поки нікуди не надсилається. Щоб записатися зараз, зателефонуйте.</p>
+          <div class="booking-actions">
+            <a class="btn btn-light" href="tel:+380966745225">Зателефонувати</a>
+            <button class="btn btn-outline" type="button" id="booking-again">Змінити дані</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -350,6 +361,6 @@
   <a class="callbar" href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
 
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=5"></script>
+  <script src="assets/site.js?v=6"></script>
 </body>
 </html>

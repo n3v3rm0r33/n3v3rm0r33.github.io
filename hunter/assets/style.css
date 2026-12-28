@@ -155,7 +155,32 @@ p { margin: 0; }
   .is-link:hover :is(h3, .text-link) { color: var(--accent-lo); }
   .is-link:hover .text-link::before { transform: translateX(6px); }
 }
-.js .service-card.is-link.is-ready:active { transform: translateY(-2px) scale(.985); }
+/* дотик на телефоні: картка й кнопки втискаються, картка підсвічується */
+.is-link, .btn, .header-phone, .callbar, .pills label, .shot, .faq-item summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.js .service-card.is-link.is-pressed { transform: scale(.955); box-shadow: 0 0 0 2px var(--accent), 0 8px 20px -14px rgba(0, 0, 0, .5); transition-duration: .12s; }
+.is-pressed .service-icon { background: var(--accent); }
+.is-pressed .service-icon svg { transform: scale(1.14) rotate(-5deg); }
+.is-pressed :is(h3, .text-link) { color: var(--accent-lo); }
+.is-pressed .text-link::before { transform: translateX(6px); }
+.btn, .header-phone, .shot, .pills span { transition: transform .15s, background .2s, color .2s, border-color .2s; }
+:is(.btn, .header-phone, .callbar, .shot).is-pressed, .pills label.is-pressed span { transform: scale(.95); }
+.services-more { transition: border-color .3s, background .3s, transform .3s; }
+@media (hover: hover) { .services-more:hover { border-color: var(--accent); background: rgba(227, 38, 47, .05); } }
+
+/* вертикальне фото: праворуч на всю висоту, без сильного збільшення */
+@media (min-width: 901px) {
+  .hero-side .hero-media { inset: 0 0 0 auto; width: 54%; }
+  .hero-side .hero-media::after { background: linear-gradient(90deg, var(--ink) 0%, rgba(var(--ink-rgb), .55) 34%, rgba(var(--ink-rgb), .12) 75%), linear-gradient(0deg, rgba(var(--ink-rgb), .85) 0%, transparent 32%), linear-gradient(180deg, rgba(var(--ink-rgb), .8) 0%, transparent 22%); }
+}
+
+/* запис */
+.field input[type="tel"] { width: 100%; background-color: var(--ink-3); border: 1px solid var(--line); color: #fff; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
+.field input[aria-invalid="true"] { border-color: var(--accent-hi); }
+.field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
+.booking-done .btn-outline { background: none; }
+.booking-done h3 { font-size: 26px; }
+#booking-summary { white-space: pre-line; line-height: 1.7; }
+.demo-note { background: var(--ink-3); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
 .is-link .text-link:focus-visible { outline: none; }
 .is-link:has(.text-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 

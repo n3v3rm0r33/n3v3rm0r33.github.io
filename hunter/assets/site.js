@@ -94,7 +94,7 @@
         target.style.transitionDelay = `${Math.min(siblings.indexOf(target), 5) * 70}ms`;
         target.classList.add("is-in");
         observer.unobserve(target);
-        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 1150); // далі працює анімація наведення
+        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 850); // далі працює анімація наведення
         const number = $("[data-count]", target);
         if (number) countUp(number);
       }
@@ -175,7 +175,28 @@
     });
   }
 
-  // Запис: сайт лише складає текст, нікуди його не надсилає
+  // Дотик: коротка анімація натискання, перехід після неї
+  const PRESS = ".is-link, .btn, .header-phone, .callbar, .pills label, .shot";
+  let pressed = null;
+  const release = (wait) => { const el = pressed; pressed = null; if (el) setTimeout(() => el.classList.remove("is-pressed"), wait); };
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    pressed = event.target.closest(PRESS);
+    pressed?.classList.add("is-pressed", "is-ready");
+  }, { passive: true });
+  document.addEventListener("pointerup", () => release(260), { passive: true });
+  document.addEventListener("pointercancel", () => release(0), { passive: true });
+  addEventListener("pageshow", () => { for (const el of $$(".is-pressed")) el.classList.remove("is-pressed"); });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest(".is-link .text-link");
+    if (!link || still || !link.closest(".is-pressed") || event.metaKey || event.ctrlKey) return;
+    if (link.getAttribute("href").startsWith("#")) return;
+    event.preventDefault();
+    setTimeout(() => { location.href = link.href; }, 170);
+  });
+
+  // Запис. ЗАГЛУШКА: дані нікуди не надсилаються й не зберігаються. Підключити відправку в sendBooking().
+  const sendBooking = async (data) => ({ demo: true, data });
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
@@ -187,27 +208,29 @@
       form.elements.day.add(new Option(`${["Сьогодні", "Завтра"][i] ?? DAY_SHORT[date.getUTCDay()]}, ${day}`));
       added++;
     }
-    const message = () => {
-      const data = new FormData(form);
-      const services = data.getAll("service").map((s) => (/^.[а-яіїєґ]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s));
-      const car = data.get("car").trim(), note = data.get("note").trim();
-      return [
-        services.length ? `Добрий день! ${form.dataset.hello || "Хочу записатися"}: ${services.join(", ")}.` : "Добрий день! Хочу записатися на СТО.",
-        car && `Авто: ${car}.`,
-        `Зручний день: ${data.get("day") || "найближчий вільний"}${data.get("time") ? `, ${data.get("time")}` : ""}.`,
-        note && `${form.dataset.note || "Що турбує"}: ${note}`,
+    const phone = form.elements.phone, error = $("#phone-error"), done = $("#booking-done");
+    const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
+    const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
+    phone.addEventListener("input", () => validPhone() && mark(false));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!validPhone()) { mark(true); phone.focus(); return; }
+      mark(false);
+      const data = new FormData(form), get = (key) => (data.get(key) || "").trim();
+      const services = data.getAll("service");
+      await sendBooking(Object.fromEntries([...data.keys()].map((key) => [key, data.getAll(key).join(", ")])));
+      $("#booking-summary").textContent = [
+        services.length && `Послуга: ${services.join(", ")}`,
+        get("name") && `Імʼя: ${get("name")}`,
+        `Телефон: ${get("phone")}`,
+        `Звʼязок: ${get("way")}`,
+        `Коли: ${get("day") || "найближчий день"}, ${get("time") || "будь-коли"}`,
+        get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
-    };
-    const update = () => { $("#message").textContent = message(); };
-    form.addEventListener("input", update);
-    form.addEventListener("submit", (event) => event.preventDefault());
-    update();
-    $("#send").addEventListener("click", async () => {
-      let copied = true;
-      try { await navigator.clipboard.writeText(message()); } catch { copied = false; }
-      $("#toast").textContent = copied
-        ? "Текст скопійовано, вставте його в повідомлення."
-        : "Не вдалося скопіювати: перепишіть текст вище або зателефонуйте.";
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
     });
+    $("#booking-again").addEventListener("click", () => { done.hidden = true; form.hidden = false; phone.focus(); });
   }
 })();
