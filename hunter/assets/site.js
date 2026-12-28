@@ -2,12 +2,11 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const still = window.stillPage === true || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Графік: 7 пар [початок, кінець] у хвилинах від понеділка, null — вихідний. Час завжди київський.
   const weekData = $("#week");
   const week = weekData && JSON.parse(weekData.textContent);
-  const hoursOf = (day) => (week ? week[(day + 6) % 7] : [0, 1440]); // day: 0 — неділя
+  const hoursOf = (day) => (week ? week[(day + 6) % 7] : [0, 1440]);
   const DAY_ACC = ["неділю", "понеділок", "вівторок", "середу", "четвер", "пʼятницю", "суботу"];
   const DAY_SHORT = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -22,7 +21,6 @@
     return { day: new Date(noon).getUTCDay(), minutes: part.hour * 60 + part.minute, noon };
   }
 
-  // Дні, коли графік може бути іншим: статус просить уточнити телефоном. Додати дату: "ММ-ДД"
   const HOLIDAYS = ["01-01", "12-25"];
   const holiday = (noon) => HOLIDAYS.includes(new Date(noon).toISOString().slice(5, 10));
 
@@ -52,12 +50,11 @@
     const { day } = kyivNow();
     for (const row of $$("[data-day]")) row.classList.toggle("is-today", Number(row.dataset.day) === day);
   }
-  if (week && !window.stillPage) { // на знімку для розсилки статус застарів би за годину
+  if (week) {
     renderStatus();
     setInterval(renderStatus, 60000);
   }
 
-  // Шапка, меню, кнопка дзвінка на телефоні
   const header = $(".header");
   const hero = $(".hero");
   const nav = $("#nav");
@@ -79,7 +76,6 @@
   nav.addEventListener("click", (event) => event.target.closest("a") && menu(false));
   document.addEventListener("keydown", (event) => event.key === "Escape" && menu(false));
 
-  // Поява блоків і лічильники
   function countUp(el) {
     const target = Number(el.dataset.count), decimals = Number(el.dataset.decimals), start = performance.now();
     (function tick(time) {
@@ -90,7 +86,6 @@
   }
   if (still || !("IntersectionObserver" in window)) {
     for (const el of $$(".reveal")) el.classList.add("is-in", "is-ready");
-    if (window.stillPage) document.documentElement.classList.add("is-still");
   } else {
     const observer = new IntersectionObserver((entries) => {
       for (const { isIntersecting, target } of entries) {
@@ -99,7 +94,7 @@
         target.style.transitionDelay = `${Math.min(siblings.indexOf(target), 5) * 70}ms`;
         target.classList.add("is-in");
         observer.unobserve(target);
-        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 850); // далі працює анімація наведення
+        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 850);
         const number = $("[data-count]", target);
         if (number) countUp(number);
       }
@@ -107,8 +102,7 @@
     for (const el of $$(".reveal")) observer.observe(el);
   }
 
-  // Довгі відгуки згорнуті до однакової висоти
-  document.fonts.ready.then(() => { // міряємо висоту, коли шрифт уже завантажено
+  document.fonts.ready.then(() => {
   for (const text of $$(".review-text")) {
     const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
     if (text.scrollHeight - text.clientHeight < line / 2) {
@@ -129,7 +123,6 @@
   }
   });
 
-  // Перегляд фото
   const box = $("#lightbox");
   if (box) {
     const slides = $$(".gallery-slide");
@@ -166,7 +159,7 @@
       if (event.key === "Escape") close();
       if (event.key === "ArrowLeft") show(current - 1);
       if (event.key === "ArrowRight") show(current + 1);
-      if (event.key === "Tab") { // фокус не виходить із вікна перегляду
+      if (event.key === "Tab") {
         const items = $$("button:not([hidden]), a[href]", box);
         event.preventDefault();
         items[(items.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1) + items.length) % items.length].focus();
@@ -180,7 +173,6 @@
     });
   }
 
-  // Дотик: коротка анімація натискання, перехід після неї
   const PRESS = ".is-link, .btn, .header-phone, .callbar, .pills label, .shot";
   let pressed = null;
   const release = (wait) => { const el = pressed; pressed = null; if (el) setTimeout(() => el.classList.remove("is-pressed"), wait); };
@@ -200,7 +192,6 @@
     setTimeout(() => { location.href = link.href; }, 170);
   });
 
-  // Запис: сюди додати відправку заявки майстру (Telegram). Поки не підключено, форма чесно про це каже.
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
