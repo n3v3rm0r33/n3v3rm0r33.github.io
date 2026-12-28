@@ -173,6 +173,19 @@ p { margin: 0; }
   .hero-side .hero-media::after { background: linear-gradient(90deg, var(--ink) 0%, rgba(var(--ink-rgb), .55) 34%, rgba(var(--ink-rgb), .12) 75%), linear-gradient(0deg, rgba(var(--ink-rgb), .85) 0%, transparent 32%), linear-gradient(180deg, rgba(var(--ink-rgb), .8) 0%, transparent 22%); }
 }
 
+.hero-media img { object-position: var(--pos, 50% 50%); }
+/* телефон: фото окремо зверху, текст під ним, щоб було видно, що на знімку */
+@media (max-width: 640px) {
+  .hero { display: block; min-height: 0; padding: 0 0 48px; background: var(--ink); }
+  .hero .hero-media { position: relative; inset: auto; height: 46svh; min-height: 300px; max-height: 420px; overflow: hidden; }
+  .hero-media img { object-position: var(--mob, 50% 50%); }
+  .hero .hero-media::after { background: linear-gradient(0deg, var(--ink) 1%, rgba(var(--ink-rgb), 0) 42%), linear-gradient(180deg, rgba(var(--ink-rgb), .72) 0%, rgba(var(--ink-rgb), 0) 30%); }
+  .hero-inner { margin-top: -26px; position: relative; }
+}
+
+.reviews:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .reviews:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; } }
+
 /* запис */
 .field input[type="tel"] { width: 100%; background-color: var(--ink-3); border: 1px solid var(--line); color: #fff; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
 .field input[aria-invalid="true"] { border-color: var(--accent-hi); }
