@@ -200,7 +200,7 @@
     setTimeout(() => { location.href = link.href; }, 170);
   });
 
-  // Запис: сайт складає текст заявки, клієнт сам надсилає його у Viber. Автоматичну відправку підключити тут, у submit.
+  // Запис: сюди додати відправку заявки майстру (Telegram). Поки не підключено, форма чесно про це каже.
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
@@ -228,17 +228,13 @@
         `Телефон: ${get("phone")}`,
         get("car") && `Авто: ${get("car")}`,
         get("budget") && `Бюджет: ${get("budget")}`,
-        `Звʼязок: ${get("way")}`,
-        `Коли звʼязатися: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
+        `Як поговорити: ${get("way")}`,
+        `Коли зателефонувати: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
         get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
       form.hidden = true;
       done.hidden = false;
       done.focus();
-    });
-    $("#booking-viber").addEventListener("click", () => {
-      const text = `Заявка з сайту СТО «Hunter»\n${$("#booking-summary").textContent}`;
-      navigator.clipboard?.writeText(text).then(() => { $("#booking-copied").hidden = false; }, () => {}); // далі посилання відкриває Viber
     });
     $("#booking-again").addEventListener("click", () => { done.hidden = true; form.hidden = false; phone.focus(); });
   }

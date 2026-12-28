@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://n3v3rm0r33.github.io/hunter/assets/robota-kuzov.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/style.css?v=16">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}}</script>
 </head>
@@ -278,9 +278,13 @@
         <div class="booking-text">
           <p class="kicker">Запис</p>
           <h2 class="section-title" id="booking-title">Запишіться за хвилину</h2>
-          <p>Заповніть форму, і сайт складе повідомлення. Лишиться надіслати його майстру у Viber.</p>
-          <a class="booking-phone" href="tel:+380966745225">096 674 5225</a>
-          <p class="booking-chat"><a class="btn btn-light" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a></p>
+          <p>Залиште номер, а майстер сам вам зателефонує. Дзвонити чи писати нам не потрібно.</p>
+          <ol class="booking-steps"><li>Ви лишаєте номер і зручний час.</li><li>Майстер телефонує вам у цей час.</li><li>Домовляєтесь про вартість і день візиту.</li></ol>
+          <div class="booking-alt">
+            <p>Не хочете чекати дзвінка? Напишіть нам самі або зателефонуйте.</p>
+            <a class="btn btn-light" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a>
+            <a class="booking-phone" href="tel:+380966745225">096 674 5225</a>
+          </div>
         </div>
         <form class="booking-form" id="booking-form" novalidate>
           <fieldset class="field"><legend>Послуга</legend><div class="pills">
@@ -292,7 +296,7 @@
           </div>
           <p class="field-error" id="phone-error" role="alert" hidden>Вкажіть номер телефону, наприклад 067 123 45 67.</p>
           <label class="field"><span>Авто</span><input type="text" name="car" placeholder="Марка, модель, рік"></label>
-          <fieldset class="field"><legend>Як з вами звʼязатися</legend><div class="pills">
+          <fieldset class="field"><legend>Як вам зручніше поговорити</legend><div class="pills">
             <label><input type="radio" name="way" value="Телефонний дзвінок" checked><span>Телефонний дзвінок</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="WhatsApp"><span>WhatsApp</span></label>
           </div></fieldset>
           <div class="field-row">
@@ -300,16 +304,15 @@
             <label class="field"><span>О котрій годині</span><select name="time"><option value="">Будь-коли</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:30</option></select></label>
           </div>
           <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Що турбує або що потрібно зробити. Наприклад: вмʼятина на задніх дверях"></textarea></label>
-          <div class="booking-actions"><button class="btn btn-light" type="submit">Скласти заявку</button></div>
+          <div class="booking-actions"><button class="btn btn-light" type="submit">Чекаю на дзвінок</button></div>
         </form>
         <div class="booking-form booking-done" id="booking-done" tabindex="-1" hidden>
-          <h3>Заявка готова</h3>
+          <h3>Заявку заповнено</h3>
           <p id="booking-summary"></p>
-          <p class="demo-note"><b>Ще один крок.</b> Натисніть «Надіслати у Viber»: текст скопіюється, вставте його в чат і надішліть. Без цього майстер заявку не отримає.</p>
-          <p class="demo-note" id="booking-copied" role="status" hidden>Текст скопійовано. Вставте його в чат Viber.</p>
+          <p class="demo-note"><b>Демо-версія:</b> форма ще не підключена, тож майстер цю заявку не побачить і не зателефонує. Щоб записатися зараз, зателефонуйте або напишіть у Viber.</p>
           <div class="booking-actions">
-            <a class="btn btn-light" id="booking-viber" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Надіслати у Viber</a>
-            <a class="btn btn-outline" href="tel:+380966745225">Зателефонувати</a>
+            <a class="btn btn-light" href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+            <a class="btn btn-outline" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a>
             <button class="btn btn-outline" type="button" id="booking-again">Змінити дані</button>
           </div>
         </div>
@@ -417,6 +420,6 @@
   <div class="callbar"><a href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a><a class="callbar-chat" href="viber://chat?number=%2B380966745225" aria-label="Написати у Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Viber</a></div>
 
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=15"></script>
+  <script src="assets/site.js?v=16"></script>
 </body>
 </html>
