@@ -84,7 +84,7 @@
     })(start);
   }
   if (still || !("IntersectionObserver" in window)) {
-    for (const el of $$(".reveal")) el.classList.add("is-in");
+    for (const el of $$(".reveal")) el.classList.add("is-in", "is-ready");
     if (window.stillPage) document.documentElement.classList.add("is-still");
   } else {
     const observer = new IntersectionObserver((entries) => {
@@ -94,6 +94,7 @@
         target.style.transitionDelay = `${Math.min(siblings.indexOf(target), 5) * 70}ms`;
         target.classList.add("is-in");
         observer.unobserve(target);
+        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 1150); // далі працює анімація наведення
         const number = $("[data-count]", target);
         if (number) countUp(number);
       }

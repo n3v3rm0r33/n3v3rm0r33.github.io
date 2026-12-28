@@ -52,7 +52,7 @@ p { margin: 0; }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (min-width: 901px) and (max-width: 1010px) { .header-row { gap: 18px; } .nav { gap: 15px; } .nav a { font-size: 14px; white-space: nowrap; } }
+@media (min-width: 901px) and (max-width: 1130px) { .header-row { gap: 18px; } .nav { gap: 15px; } .nav a { font-size: 14px; white-space: nowrap; } }
 
 /* кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 24px; border-radius: 999px; border: 2px solid transparent; font-weight: 700; font-size: 16px; text-decoration: none; line-height: 1.15; text-align: center; transition: background .2s, color .2s, border-color .2s; }
@@ -140,6 +140,24 @@ p { margin: 0; }
 .service-phone { margin-top: auto; }
 .services-more { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 24px 28px; border: 2px dashed color-mix(in srgb, currentColor 22%, transparent); border-radius: var(--radius-lg); }
 .services-more p { flex: 1 1 300px; }
+
+/* картки-посилання: клікабельна вся площа, анімація при наведенні */
+.service-card.is-link { position: relative; cursor: pointer; }
+.is-link .text-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.is-link .service-icon, .is-link .service-icon svg, .is-link h3 { transition: background .25s, color .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.js .service-card.is-link.is-ready { transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.is-link .text-link { transition: color .25s; }
+.is-link .text-link::before { content: "→"; float: right; margin-left: 8px; transition: transform .3s; }
+@media (hover: hover) {
+  .js .service-card.is-link.is-ready:hover { transform: translateY(-8px); box-shadow: 0 0 0 2px var(--accent), 0 30px 50px -24px rgba(0, 0, 0, .45); }
+  .is-link:hover .service-icon { background: var(--accent); }
+  .is-link:hover .service-icon svg { transform: scale(1.14) rotate(-5deg); }
+  .is-link:hover :is(h3, .text-link) { color: var(--accent-lo); }
+  .is-link:hover .text-link::before { transform: translateX(6px); }
+}
+.js .service-card.is-link.is-ready:active { transform: translateY(-2px) scale(.985); }
+.is-link .text-link:focus-visible { outline: none; }
+.is-link:has(.text-link:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 /* за що хвалять */
 .why { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }

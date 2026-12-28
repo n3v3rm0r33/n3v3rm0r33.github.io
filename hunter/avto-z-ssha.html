@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://images.unsplash.com/photo-1609386464913-4cbfa39de540?w=1200&amp;h=630&amp;q=70&amp;auto=format&amp;fit=crop">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}}</script>
 </head>
@@ -26,6 +26,7 @@
       <a class="logo " href="./" aria-label="СТО «Hunter» — на головну"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="logo-text"><b>СТО</b> Hunter</span></a>
       <nav class="nav" id="nav" aria-label="Розділи сайту">
         <a href="avto-z-ssha.html" aria-current="page">Авто з США</a>
+        <a href="skhid-rozval.html">Сход-розвал</a>
         <a href="khodova.html">Ходова</a>
         <a href="dvyhun-akpp-to.html">Двигун і АКПП</a>
         <a href="diahnostyka-elektryka.html">Діагностика</a>
@@ -70,15 +71,15 @@
           <p class="kicker">Як це працює</p>
           <h2 class="section-title" id="why-title">Від аукціону до ключів</h2>
           <p class="section-intro">Увесь шлях авто з США в одних руках, разом із ремонтом.</p>
-          <figure class="why-photo reveal"><img src="https://images.unsplash.com/photo-1742940796376-8f34cb25be44?w=1000&amp;h=750&amp;q=70&amp;auto=format&amp;fit=crop" alt="Автовоз з автомобілями" loading="lazy" decoding="async"></figure>
+          <figure class="why-photo reveal"><img src="assets/robota-kuzov.jpg" alt="Кузовний ремонт на СТО «Hunter»" loading="lazy" decoding="async"></figure>
         </div>
         <ol class="why-list">
-          <li class="why-item reveal"><h3>Підбираємо авто</h3><p>Говоримо про бюджет, марку, рік і пробіг. Показуємо варіанти з аукціонів.</p></li>
-          <li class="why-item reveal"><h3>Перевіряємо до ставки</h3><p>Дивимось історію за VIN і фото пошкоджень, рахуємо, скільки коштуватиме ремонт.</p></li>
-          <li class="why-item reveal"><h3>Купуємо на аукціоні</h3><p>Робимо ставку в межах суми, яку ви погодили.</p></li>
-          <li class="why-item reveal"><h3>Доставляємо в Україну</h3><p>Авто їде з майданчика в порт, далі морем і автовозом.</p></li>
-          <li class="why-item reveal"><h3>Розмитнюємо</h3><p>Оформлюємо документи, щоб машину можна було поставити на облік.</p></li>
-          <li class="why-item reveal"><h3>Ремонтуємо й віддаємо ключі</h3><p>Рихтування, фарбування, ходова, електрика й діагностика на нашому СТО.</p></li>
+          <li class="why-item reveal" id="krok-1"><h3>Підбираємо авто</h3><p>Говоримо про бюджет, марку, рік і пробіг. Показуємо варіанти з аукціонів.</p></li>
+          <li class="why-item reveal" id="krok-2"><h3>Перевіряємо до ставки</h3><p>Дивимось історію за VIN і фото пошкоджень, рахуємо, скільки коштуватиме ремонт.</p></li>
+          <li class="why-item reveal" id="krok-3"><h3>Купуємо на аукціоні</h3><p>Робимо ставку в межах суми, яку ви погодили.</p></li>
+          <li class="why-item reveal" id="krok-4"><h3>Доставляємо в Україну</h3><p>Авто їде з майданчика в порт, далі морем і автовозом.</p></li>
+          <li class="why-item reveal" id="krok-5"><h3>Розмитнюємо</h3><p>Оформлюємо документи, щоб машину можна було поставити на облік.</p></li>
+          <li class="why-item reveal" id="krok-6"><h3>Ремонтуємо й віддаємо ключі</h3><p>Рихтування, фарбування, ходова, електрика й діагностика на нашому СТО.</p></li>
         </ol>
       </div>
     </section>
@@ -91,36 +92,40 @@
           <p class="section-intro">Рахуємо повну суму до ставки, щоб ви знали її ще до купівлі.</p>
         </div>
         <div class="services n-4">
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 13l12 12M13 17l8-8M25 29l8-8M23 19L7 35l4 4 16-16M26 42h17"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">01</span>
               <h3>Авто й аукціон</h3>
               <p>Ціна лота та збір аукціону. Залежить від моделі, року й пошкоджень.</p>
+              <a class="text-link service-phone" href="#booking">Підібрати авто</a>
             </div>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 30h38l-5 11H11zM11 30v-9h10v9M21 30V15h10v15M31 30v-7h7v7M26 15V8"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">02</span>
               <h3>Доставка</h3>
               <p>Дорога до порту у США, море та шлях до Дніпра.</p>
+              <a class="text-link service-phone" href="#krok-4">Як доставляємо</a>
             </div>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11zM30 5v8h8M18 20h12M18 27h7"/><circle cx="30" cy="34" r="4"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">03</span>
               <h3>Розмитнення</h3>
               <p>Платежі залежать від року випуску, обʼєму двигуна й типу пального.</p>
+              <a class="text-link service-phone" href="#krok-5">Як розмитнюємо</a>
             </div>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M41 12l-7 7-5-5 7-7a11 11 0 0 0-14 14L6 37l5 5 16-16a11 11 0 0 0 14-14z"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">04</span>
               <h3>Ремонт</h3>
               <p>Запчастини й роботи на нашому СТО. Рахуємо ще до ставки.</p>
+              <a class="text-link service-phone" href="kuzovni-roboty.html">Кузовний ремонт</a>
             </div>
           </article>
         </div>
@@ -199,38 +204,47 @@
           <p class="kicker">Інші послуги</p>
           <h2 class="section-title" id="services-title">Також робимо</h2>
         </div>
-        <div class="services n-4">
-          <article class="service-card reveal">
+        <div class="services n-5">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 9 9 39M36 9l3 30M17 9l-3 30M31 9l3 30M16 24h16"/><circle cx="24" cy="24" r="3"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">01</span>
-              <h3>Ходова та розвал-сходження</h3>
-              <p>3D розвал-сходження, діагностика та ремонт ходової частини.</p>
-              <a class="text-link service-phone" href="khodova.html" aria-label="Детальніше: Ходова та розвал-сходження">Детальніше</a>
+              <h3>3D сход-розвал</h3>
+              <p>Перевірка й регулювання кутів коліс на 3D-стенді Hunter.</p>
+              <a class="text-link service-phone" href="skhid-rozval.html" aria-label="Детальніше: 3D сход-розвал">Детальніше</a>
             </div>
           </article>
-          <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 17h6l4-4h8v4l5 4v4h5v-3M42 22v13M42 32h-5v-1l-4 6H19l-5-5v-3H8M8 21v16M14 17v15M28 13V8M23 8h10"/></svg></div>
+          <article class="service-card is-link reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 8h20M14 40h20M16 13l16 5-16 5 16 5-16 5 16 3"/><circle cx="24" cy="4" r="1"/></svg></div>
             <div class="service-body">
               <span class="service-num" aria-hidden="true">02</span>
+              <h3>Ремонт ходової</h3>
+              <p>Пошук стуків і люфтів, заміна зношених деталей підвіски.</p>
+              <a class="text-link service-phone" href="khodova.html" aria-label="Детальніше: Ремонт ходової">Детальніше</a>
+            </div>
+          </article>
+          <article class="service-card is-link reveal">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 17h6l4-4h8v4l5 4v4h5v-3M42 22v13M42 32h-5v-1l-4 6H19l-5-5v-3H8M8 21v16M14 17v15M28 13V8M23 8h10"/></svg></div>
+            <div class="service-body">
+              <span class="service-num" aria-hidden="true">03</span>
               <h3>Двигун, АКПП і ТО</h3>
               <p>Ремонт ДВС, ремонт АКПП, проведення ТО.</p>
               <a class="text-link service-phone" href="dvyhun-akpp-to.html" aria-label="Детальніше: Двигун, АКПП і ТО">Детальніше</a>
             </div>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="23" rx="3"/><path d="M4 39h40M13 21h5l3-6 5 11 3-5h6"/></svg></div>
             <div class="service-body">
-              <span class="service-num" aria-hidden="true">03</span>
+              <span class="service-num" aria-hidden="true">04</span>
               <h3>Діагностика та електрика</h3>
               <p>Компʼютерна діагностика, автоелектрика.</p>
               <a class="text-link service-phone" href="diahnostyka-elektryka.html" aria-label="Детальніше: Діагностика та електрика">Детальніше</a>
             </div>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card is-link reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 14h20v9H20l-3 18H9l4-18h-3zM18 14V7h8v7M20 27h4M35 12l7-3M36 18h7M35 24l7 3"/></svg></div>
             <div class="service-body">
-              <span class="service-num" aria-hidden="true">04</span>
+              <span class="service-num" aria-hidden="true">05</span>
               <h3>Кузовні роботи</h3>
               <p>Зварювальні роботи, рихтування, фарбування, полірування.</p>
               <a class="text-link service-phone" href="kuzovni-roboty.html" aria-label="Детальніше: Кузовні роботи">Детальніше</a>
@@ -284,6 +298,6 @@
   <a class="callbar" href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
 
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=4"></script>
+  <script src="assets/site.js?v=5"></script>
 </body>
 </html>
