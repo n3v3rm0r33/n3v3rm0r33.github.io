@@ -196,14 +196,14 @@ p { margin: 0; }
 .hero-social { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .16); width: fit-content; }
 .hero-social p { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
 .hero-social > div { display: flex; flex-wrap: wrap; gap: 10px; }
-.soc { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 6px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(17, 19, 22, .6); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .2s, border-color .2s, background .2s; -webkit-tap-highlight-color: transparent; }
-.soc svg { box-sizing: border-box; width: 32px; height: 32px; padding: 8px; border-radius: 50%; background: #fff; fill: #111316; transition: background .2s, fill .2s; }
-@media (hover: hover) { .soc:hover { transform: translateY(-3px); border-color: var(--accent); } .soc:hover svg { background: var(--accent); fill: #fff; } }
+.soc { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 15px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: transparent; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .2s, border-color .2s, background .2s; -webkit-tap-highlight-color: transparent; }
+.soc svg { width: 19px; height: 19px; flex: none; fill: #fff; transition: fill .2s; }
+@media (hover: hover) { .soc:hover { transform: translateY(-3px); border-color: var(--accent); } .soc:hover svg { fill: var(--accent); } }
 .soc:active { transform: scale(.95); }
-.soc:active svg { background: var(--accent); fill: #fff; }
+.soc:active svg { fill: var(--accent); }
 .socials .text-link { display: inline-flex; align-items: center; gap: 8px; }
 .socials .text-link svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
-@media (max-width: 640px) { .hero-social { width: auto; } .hero-social > div { gap: 8px; } .soc { flex: 1 1 0; justify-content: center; gap: 7px; padding: 0 8px 0 4px; font-size: 13px; } .soc svg { width: 28px; height: 28px; padding: 7px; } }
+@media (max-width: 640px) { .hero-social { width: auto; } .hero-social > div { gap: 8px; } .soc { flex: 1 1 0; justify-content: center; gap: 7px; padding: 0 8px; font-size: 13px; } .soc svg { width: 17px; height: 17px; } }
 .faq-item p .text-link { font-size: inherit; margin: 0; padding: 0; }
 @media (max-width: 900px) {
   .callbar.callbar { background: none; box-shadow: none; gap: 8px; }
