@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://n3v3rm0r33.github.io/hunter/assets/robota-bmw-zad.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=13">
+  <link rel="stylesheet" href="assets/style.css?v=14">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}}</script>
 </head>
@@ -40,7 +40,7 @@
 
   <main id="main">
     <section class="hero hero-side" aria-labelledby="hero-title">
-      <div class="hero-media"><img src="assets/robota-bmw-zad.jpg" alt="BMW на стенді 3D розвал-сходження СТО «Hunter»" fetchpriority="high" decoding="async" style="--pos:50% 60%;--mob:50% 62%"></div>
+      <div class="hero-media"><picture><source media="(max-width: 640px)" srcset="assets/robota-bmw-zad-m.webp"><img src="assets/robota-bmw-zad.webp" alt="BMW на стенді 3D розвал-сходження СТО «Hunter»" fetchpriority="high" decoding="async" style="--pos:50% 60%;--mob:50% 62%"></picture></div>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span class="hero-place">СТО «Hunter» · Дніпро</span></p>
@@ -78,7 +78,7 @@
               <span class="service-num" aria-hidden="true">01</span>
               <h3>Авто тягне вбік</h3>
               <p>На рівній дорозі доводиться весь час підрулювати.</p>
-              <a class="text-link service-phone" href="#rozval-skhodzhennia">3D розвал-сходження</a>
+              <a class="text-link service-phone" href="#booking">Записатися</a>
             </div>
           </article>
           <article class="service-card is-link reveal">
@@ -87,7 +87,7 @@
               <span class="service-num" aria-hidden="true">02</span>
               <h3>Гума стирається нерівно</h3>
               <p>Протектор зʼїдає з одного боку, хоча тиск у шинах нормальний.</p>
-              <a class="text-link service-phone" href="#rozval-skhodzhennia">3D розвал-сходження</a>
+              <a class="text-link service-phone" href="#booking">Записатися</a>
             </div>
           </article>
           <article class="service-card is-link reveal">
@@ -96,7 +96,7 @@
               <span class="service-num" aria-hidden="true">03</span>
               <h3>Після ремонту ходової</h3>
               <p>Міняли важелі, тяги чи наконечники. Після цього кути коліс треба виставити заново.</p>
-              <a class="text-link service-phone" href="#rozval-skhodzhennia">3D розвал-сходження</a>
+              <a class="text-link service-phone" href="#booking">Записатися</a>
             </div>
           </article>
         </div>
@@ -107,9 +107,9 @@
       <div class="container why">
         <div>
           <p class="kicker">Послуга</p>
-          <h2 class="section-title" id="rozval-skhodzhennia-title">3D розвал-сходження</h2>
-          <p class="section-intro">Міряємо й виставляємо кути коліс на 3D-стенді, щоб авто їхало рівно, а гума зношувалась рівномірно.</p>
-          <figure class="why-photo reveal"><img src="assets/robota-maister-datchyk.jpg" alt="Майстер СТО «Hunter» кріпить адаптер стенда на колесо" loading="lazy" decoding="async"></figure>
+          <h2 class="section-title" id="rozval-skhodzhennia-title">Як це відбувається</h2>
+          <p class="section-intro">Чотири кроки від огляду до рівного керма.</p>
+          <figure class="why-photo reveal"><img src="assets/robota-maister-datchyk.webp" alt="Майстер СТО «Hunter» кріпить адаптер стенда на колесо" loading="lazy" decoding="async"></figure>
         </div>
         <ol class="why-list">
           <li class="why-item reveal"><h3>Оглядаємо ходову</h3><p>Якщо є люфт, регулювання не триматиметься. Тому спершу дивимось, чи все ціле.</p></li>
@@ -212,8 +212,9 @@
         <div class="booking-text">
           <p class="kicker">Запис</p>
           <h2 class="section-title" id="booking-title">Запишіться за хвилину</h2>
-          <p>Залиште контакт і оберіть, як вам зручніше поговорити. Майстер сам звʼяжеться з вами.</p>
+          <p>Заповніть форму, і сайт складе повідомлення. Лишиться надіслати його майстру у Viber.</p>
           <a class="booking-phone" href="tel:+380966745225">096 674 5225</a>
+          <p class="booking-chat"><a class="btn btn-light" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a></p>
         </div>
         <form class="booking-form" id="booking-form" novalidate>
           <fieldset class="field"><legend>Послуга</legend><div class="pills">
@@ -224,22 +225,25 @@
             <label class="field"><span>Телефон</span><input type="tel" name="phone" placeholder="0XX XXX XX XX" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error"></label>
           </div>
           <p class="field-error" id="phone-error" role="alert" hidden>Вкажіть номер телефону, наприклад 067 123 45 67.</p>
+          <label class="field"><span>Авто</span><input type="text" name="car" placeholder="Марка, модель, рік"></label>
           <fieldset class="field"><legend>Як з вами звʼязатися</legend><div class="pills">
             <label><input type="radio" name="way" value="Телефонний дзвінок" checked><span>Телефонний дзвінок</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="WhatsApp"><span>WhatsApp</span></label>
           </div></fieldset>
           <div class="field-row">
-            <label class="field"><span>Бажаний день</span><select name="day"><option value="">Найближчий</option></select></label>
-            <label class="field"><span>Бажаний час</span><select name="time"><option value="">Будь-коли</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:30</option></select></label>
+            <label class="field"><span>Коли вам зателефонувати</span><select name="day"><option value="">Найближчим часом</option></select></label>
+            <label class="field"><span>О котрій годині</span><select name="time"><option value="">Будь-коли</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:30</option></select></label>
           </div>
-          <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Марка, рік і що потрібно. Наприклад: тягне вправо, зʼїдає гуму зсередини"></textarea></label>
-          <div class="booking-actions"><button class="btn btn-light" type="submit">Записатися</button></div>
+          <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Що турбує або що потрібно зробити. Наприклад: тягне вправо, зʼїдає гуму зсередини"></textarea></label>
+          <div class="booking-actions"><button class="btn btn-light" type="submit">Скласти заявку</button></div>
         </form>
         <div class="booking-form booking-done" id="booking-done" tabindex="-1" hidden>
-          <h3>Заявку заповнено</h3>
+          <h3>Заявка готова</h3>
           <p id="booking-summary"></p>
-          <p class="demo-note"><b>Демо-версія:</b> заявка поки нікуди не надсилається. Щоб записатися зараз, зателефонуйте.</p>
+          <p class="demo-note"><b>Ще один крок.</b> Натисніть «Надіслати у Viber»: текст скопіюється, вставте його в чат і надішліть. Без цього майстер заявку не отримає.</p>
+          <p class="demo-note" id="booking-copied" role="status" hidden>Текст скопійовано. Вставте його в чат Viber.</p>
           <div class="booking-actions">
-            <a class="btn btn-light" href="tel:+380966745225">Зателефонувати</a>
+            <a class="btn btn-light" id="booking-viber" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Надіслати у Viber</a>
+            <a class="btn btn-outline" href="tel:+380966745225">Зателефонувати</a>
             <button class="btn btn-outline" type="button" id="booking-again">Змінити дані</button>
           </div>
         </div>
@@ -310,6 +314,7 @@
           <dl class="contact-list">
             <div><dt>Адреса</dt><dd><span class="contact-address">вулиця Західний Шлях, 23, Дніпро, Дніпропетровська область, 49000</span></dd></div>
             <div><dt>Телефон</dt><dd><a class="contact-phone" href="tel:+380966745225">096 674 5225</a></dd></div>
+            <div><dt>Viber</dt><dd class="socials"><a class="text-link" href="viber://chat?number=%2B380966745225">Написати у Viber</a></dd></div>
             <div><dt>Соцмережі</dt><dd class="socials"><a class="text-link" href="https://www.instagram.com/3drozval_dnipro_cto_hunter/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="text-link" href="https://www.facebook.com/profile.php?id=61596703807808" target="_blank" rel="noopener noreferrer">Facebook</a><a class="text-link" href="https://www.tiktok.com/@3d_rozval_dnipro" target="_blank" rel="noopener noreferrer">TikTok</a></dd></div>
           </dl>
           <div class="hours">
@@ -343,9 +348,9 @@
     </div>
   </footer>
 
-  <a class="callbar" href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+  <div class="callbar"><a href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a><a class="callbar-chat" href="viber://chat?number=%2B380966745225" aria-label="Написати у Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Viber</a></div>
 
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=13"></script>
+  <script src="assets/site.js?v=14"></script>
 </body>
 </html>

@@ -22,8 +22,13 @@
     return { day: new Date(noon).getUTCDay(), minutes: part.hour * 60 + part.minute, noon };
   }
 
+  // Дні, коли графік може бути іншим: статус просить уточнити телефоном. Додати дату: "ММ-ДД"
+  const HOLIDAYS = ["01-01", "12-25"];
+  const holiday = (noon) => HOLIDAYS.includes(new Date(noon).toISOString().slice(5, 10));
+
   function status() {
     const now = kyivNow();
+    if (holiday(now.noon)) return [false, "Свято · графік уточніть телефоном"];
     const today = hoursOf(now.day);
     if (today && now.minutes >= today[0] && now.minutes < today[1]) {
       return [true, today[1] - today[0] === 1440 ? "Відчинено цілодобово" : `Відчинено · до ${clock(today[1])}`];
@@ -31,7 +36,7 @@
     if (today && now.minutes < today[0]) return [false, `Зачинено · відкриємось сьогодні о ${clock(today[0])}`];
     for (let i = 1; i <= 7; i++) {
       const day = (now.day + i) % 7;
-      if (hoursOf(day)) return [false, `Зачинено · відкриємось ${i === 1 ? "завтра" : `у ${DAY_ACC[day]}`} о ${clock(hoursOf(day)[0])}`];
+      if (hoursOf(day) && !holiday(now.noon + i * 864e5)) return [false, `Зачинено · відкриємось ${i === 1 ? "завтра" : `у ${DAY_ACC[day]}`} о ${clock(hoursOf(day)[0])}`];
     }
     return [false, "Зачинено"];
   }
@@ -195,15 +200,14 @@
     setTimeout(() => { location.href = link.href; }, 170);
   });
 
-  // Запис. ЗАГЛУШКА: дані нікуди не надсилаються й не зберігаються. Підключити відправку в sendBooking().
-  const sendBooking = async (data) => ({ demo: true, data });
+  // Запис: сайт складає текст заявки, клієнт сам надсилає його у Viber. Автоматичну відправку підключити тут, у submit.
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
     for (let i = 0, added = 0; added < 7 && i < 14; i++) {
       const date = new Date(now.noon + i * 864e5);
       const span = hoursOf(date.getUTCDay());
-      if (!span || (i === 0 && now.minutes >= span[1] - 60)) continue;
+      if (!span || holiday(date.getTime()) || (i === 0 && now.minutes >= span[1] - 60)) continue;
       const day = `${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
       form.elements.day.add(new Option(`${["Сьогодні", "Завтра"][i] ?? DAY_SHORT[date.getUTCDay()]}, ${day}`));
       added++;
@@ -212,24 +216,29 @@
     const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
     const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
     phone.addEventListener("input", () => validPhone() && mark(false));
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!validPhone()) { mark(true); phone.focus(); return; }
       mark(false);
       const data = new FormData(form), get = (key) => (data.get(key) || "").trim();
       const services = data.getAll("service");
-      await sendBooking(Object.fromEntries([...data.keys()].map((key) => [key, data.getAll(key).join(", ")])));
       $("#booking-summary").textContent = [
         services.length && `Послуга: ${services.join(", ")}`,
         get("name") && `Імʼя: ${get("name")}`,
         `Телефон: ${get("phone")}`,
+        get("car") && `Авто: ${get("car")}`,
+        get("budget") && `Бюджет: ${get("budget")}`,
         `Звʼязок: ${get("way")}`,
-        `Коли: ${get("day") || "найближчий день"}, ${get("time") || "будь-коли"}`,
+        `Коли звʼязатися: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
         get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
       form.hidden = true;
       done.hidden = false;
       done.focus();
+    });
+    $("#booking-viber").addEventListener("click", () => {
+      const text = `Заявка з сайту СТО «Hunter»\n${$("#booking-summary").textContent}`;
+      navigator.clipboard?.writeText(text).then(() => { $("#booking-copied").hidden = false; }, () => {}); // далі посилання відкриває Viber
     });
     $("#booking-again").addEventListener("click", () => { done.hidden = true; form.hidden = false; phone.focus(); });
   }
