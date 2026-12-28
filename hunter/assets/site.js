@@ -190,7 +190,7 @@
   document.addEventListener("click", (event) => {
     const link = event.target.closest(".is-link .text-link");
     if (!link || still || !link.closest(".is-pressed") || event.metaKey || event.ctrlKey) return;
-    if (link.getAttribute("href").startsWith("#")) return;
+    if (link.target || link.getAttribute("href").startsWith("#")) return;
     event.preventDefault();
     setTimeout(() => { location.href = link.href; }, 170);
   });
