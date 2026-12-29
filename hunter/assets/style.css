@@ -220,8 +220,10 @@ p { margin: 0; }
 .price-card p { margin: 0; }
 .price-sum { font-family: Unbounded, sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; color: var(--accent-lo); white-space: nowrap; }
 .prices:has(> :only-child) { grid-template-columns: 1fr; }
-.price-note { margin: 24px 0 0; font-size: 17px; }
-.price-note a { color: var(--accent-lo); font-weight: 800; white-space: nowrap; }
+.price-note { margin: 20px auto 0; width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 22px; padding: 12px 12px 12px 24px; border: 2px dashed rgba(17, 19, 22, .25); border-radius: 999px; }
+.price-note p { margin: 0; font-size: 16px; }
+.price-note .btn { min-height: 44px; padding: 10px 20px; font-size: 15px; white-space: nowrap; }
+@media (max-width: 760px) { .price-note { width: auto; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; border-radius: 22px; text-align: center; } .price-note b { display: block; } }
 .price-free { background: #111316; color: #fff; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 8px 16px; }
 @media (max-width: 760px) { .prices { grid-template-columns: 1fr; } .price-card { padding: 24px; } .price-free { font-size: 13px; padding: 8px 14px; white-space: nowrap; } }
 
