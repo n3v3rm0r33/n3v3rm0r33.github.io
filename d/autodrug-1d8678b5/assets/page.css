@@ -22,10 +22,6 @@
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 16px; font: italic 800 26px/1.2 var(--head); color: var(--accent); }
 .steps b { display: block; font-size: 18px; }
 .steps span { color: var(--muted); font-size: 16px; }
-.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.quotes blockquote { margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); font-size: 18px; line-height: 1.5; }
-.quotes-source { margin-top: 18px; font-size: 14px; color: var(--muted); }
-.todo { background: #ffe45c; color: #111316; padding: 0 .3em; border-radius: 5px; }
 @media (max-width: 900px) {
   [data-design="race"].page .hero { min-height: 0; padding-top: calc(var(--header-h) + 210px); }
   [data-design="race"].page .hero-media { height: 420px; }
@@ -37,3 +33,21 @@
   .signs li { padding: 16px 0; }
 }
 .angle.work img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px; }
+
+.nav a[aria-current] { background-size: 100% 2px; opacity: 1; }
+.ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #fdecec; }
+.ico svg { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.signs li { position: relative; padding-left: 72px; min-height: 96px; }
+.signs .ico { position: absolute; left: 0; top: 22px; }
+.steps li { padding: 20px 0 20px 76px; min-height: 92px; }
+.steps .ico { position: absolute; left: 0; top: 20px; background: var(--accent); }
+.steps .ico svg { stroke: #fff; }
+.steps li::before { z-index: 1; left: 38px; top: 12px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #111316; color: #fff; font: 700 12px/1 var(--head); }
+.angles.is-two { grid-template-columns: 1fr 1fr; }
+.angle[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+.how img { height: auto; }
+.with-score .score { display: flex; align-items: flex-start; flex-direction: column; justify-content: center; }
+.review-avatar .g-logo { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.faq-item p a, .signs span a { text-decoration-color: var(--accent); }
+@media (max-width: 900px) { .angles.is-two { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .signs li { padding: 18px 0 18px 68px; } .signs .ico { top: 18px; } }
