@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://images.unsplash.com/photo-1760836395763-25ea44ae8145?w=1500&amp;q=75&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;ar=1.15&amp;fp-x=0.49&amp;fp-y=0.5&amp;fp-z=1.2">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=27">
+  <link rel="stylesheet" href="assets/style.css?v=28">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}}</script>
 </head>
@@ -251,15 +251,18 @@
           </div>
           <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Що турбує або що потрібно зробити. Наприклад: стукає спереду справа на ямах"></textarea></label>
           <div class="booking-actions"><button class="btn btn-light" type="submit">Надіслати заявку</button></div>
+          <p class="form-note">Надсилаючи заявку, ви погоджуєтесь, що ми використаємо ваші дані, щоб звʼязатися з вами щодо неї.</p>
+          <label class="hp" aria-hidden="true">Сайт<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
         </form>
         <div class="booking-form booking-done" id="booking-done" tabindex="-1" hidden>
-          <h3>Заявку заповнено</h3>
+          <h3 id="booking-done-title">Заявку надіслано</h3>
           <p id="booking-summary"></p>
-          <p class="demo-note"><b>Демо-версія:</b> форма ще не підключена, тож майстер цю заявку не побачить і не зателефонує. Щоб записатися зараз, зателефонуйте або напишіть у Viber.</p>
+          <p class="demo-note" id="booking-ok" hidden>Майстер отримав ваш номер і звʼяжеться з вами в робочий час: пн–сб 08:00–18:30.</p>
+          <p class="demo-note" id="booking-fail" hidden><b>Майстер цю заявку не отримав.</b> Спробуйте ще раз або зателефонуйте чи напишіть у Viber.</p>
           <div class="booking-actions">
             <a class="btn btn-light" href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
             <a class="btn btn-outline" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a>
-            <button class="btn btn-outline" type="button" id="booking-again">Змінити дані</button>
+            <button class="btn btn-outline" type="button" id="booking-again">До форми</button>
           </div>
         </div>
       </div>
@@ -366,6 +369,6 @@
   <div class="callbar"><a href="tel:+380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a><a class="callbar-chat" href="viber://chat?number=%2B380966745225" aria-label="Написати у Viber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Viber</a></div>
 
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=27"></script>
+  <script src="assets/site.js?v=28"></script>
 </body>
 </html>

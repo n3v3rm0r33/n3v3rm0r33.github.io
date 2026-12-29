@@ -236,6 +236,9 @@ p { margin: 0; }
 .field input[aria-invalid="true"] { border-color: var(--accent-hi); }
 .field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
 .booking-done .btn-outline { background: none; }
+.form-note { margin: 0; font-size: 13px; opacity: .75; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#booking-form [type="submit"]:disabled { opacity: .7; cursor: wait; }
 .booking-done h3 { font-size: 26px; }
 #booking-summary { white-space: pre-line; line-height: 1.7; }
 .demo-note { background: var(--ink-3); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; font-size: 15px; }

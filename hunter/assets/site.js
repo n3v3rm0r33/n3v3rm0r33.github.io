@@ -192,6 +192,7 @@
     setTimeout(() => { location.href = link.href; }, 170);
   });
 
+  const LEAD_URL = "https://hunter-zayavky.seniuktaras2010.workers.dev/lead";
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
@@ -207,7 +208,7 @@
     const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
     const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
     phone.addEventListener("input", () => validPhone() && mark(false));
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!validPhone()) { mark(true); phone.focus(); return; }
       mark(false);
@@ -223,6 +224,29 @@
         `Коли зателефонувати: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
         get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
+      const button = form.querySelector("[type=submit]"), label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Надсилаємо…";
+      let sent = false;
+      try {
+        const reply = await fetch(LEAD_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(15000),
+          body: JSON.stringify({
+            service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"),
+            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"),
+          }),
+        });
+        sent = reply.ok && (await reply.json()).ok === true;
+      } catch { sent = false; }
+      button.disabled = false;
+      button.textContent = label;
+      done.classList.toggle("is-failed", !sent);
+      $("#booking-ok").hidden = !sent;
+      $("#booking-fail").hidden = sent;
+      $("#booking-done-title").textContent = sent ? "Заявку надіслано" : "Заявка не надіслалась";
+      if (sent) form.reset();
       form.hidden = true;
       done.hidden = false;
       done.focus();
