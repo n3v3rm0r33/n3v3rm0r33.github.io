@@ -192,7 +192,7 @@
     setTimeout(() => { location.href = link.href; }, 170);
   });
 
-  const LEAD_URL = "https://hunter-zayavky.seniuktaras2010.workers.dev/lead";
+  const LEAD_URL = "https://hunter-sto.com/api/lead";
   const form = $("#booking-form");
   if (form) {
     const now = kyivNow();
@@ -208,6 +208,27 @@
     const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
     const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
     phone.addEventListener("input", () => validPhone() && mark(false));
+
+    let token = "", widget = null, onToken = () => {};
+    const guard = document.createElement("div");
+    form.querySelector("[type=submit]").before(guard);
+    window.onGuardReady = () => {
+      widget = window.turnstile.render(guard, {
+        sitekey: "0x4AAAAAAHHjkA729pc1OxGs", appearance: "interaction-only", theme: "dark", language: "uk",
+        callback: (value) => { token = value; onToken(); },
+        "expired-callback": () => { token = ""; },
+        "error-callback": () => { onToken(); return true; },
+      });
+    };
+    const loadGuard = () => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onGuardReady";
+      script.async = true;
+      script.onerror = () => onToken();
+      document.head.append(script);
+    };
+    form.addEventListener("focusin", loadGuard, { once: true });
+    const guardDone = () => token ? null : new Promise((resolve) => { onToken = resolve; setTimeout(resolve, 8000); });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!validPhone()) { mark(true); phone.focus(); return; }
@@ -228,18 +249,23 @@
       button.disabled = true;
       button.textContent = "Надсилаємо…";
       let sent = false;
+      await guardDone();
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
       try {
         const reply = await fetch(LEAD_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(15000),
+          signal: stop.signal,
           body: JSON.stringify({
             service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"),
-            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"),
+            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"), token,
           }),
         });
         sent = reply.ok && (await reply.json()).ok === true;
       } catch { sent = false; }
+      clearTimeout(timer);
+      token = "";
+      if (widget !== null) window.turnstile.reset(widget);
       button.disabled = false;
       button.textContent = label;
       done.classList.toggle("is-failed", !sent);
