@@ -1,0 +1,39 @@
+/* Сторінка послуги */
+[data-design="race"].page .hero { min-height: clamp(520px, 78svh, 700px); }
+.page .hero-title { --h1: clamp(33px, 5.4vw, 74px); line-height: 1.04; max-width: 12em; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.crumbs a + span::before { content: "/"; margin-right: 10px; opacity: .6; }
+.signs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 80px); }
+.signs li { padding: 22px 0; border-top: 1px solid var(--line); }
+.signs b { display: block; font-size: 18px; margin-bottom: 4px; }
+.signs span { color: var(--muted); font-size: 16px; }
+.angles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.angle { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 26px 28px; }
+.angle svg { display: block; width: 100%; height: 150px; margin-bottom: 20px; fill: none; stroke: #111316; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.angle .norm { stroke: #9a9fa6; stroke-width: 2; stroke-dasharray: 5 6; }
+.angle .tilt { stroke: var(--accent); }
+.angle text { fill: var(--muted); stroke: none; font: 600 12px var(--body); text-anchor: middle; }
+.angle h3 { font-size: 20px; margin-bottom: 8px; }
+.angle p { color: var(--muted); font-size: 16px; }
+.how { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.how img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.steps { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding: 18px 0 18px 58px; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 16px; font: italic 800 26px/1.2 var(--head); color: var(--accent); }
+.steps b { display: block; font-size: 18px; }
+.steps span { color: var(--muted); font-size: 16px; }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.quotes blockquote { margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); font-size: 18px; line-height: 1.5; }
+.quotes-source { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.todo { background: #ffe45c; color: #111316; padding: 0 .3em; border-radius: 5px; }
+@media (max-width: 900px) {
+  [data-design="race"].page .hero { min-height: 0; padding-top: calc(var(--header-h) + 210px); }
+  [data-design="race"].page .hero-media { height: 420px; }
+  .angles, .how { grid-template-columns: 1fr; }
+  .how img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+}
+@media (max-width: 640px) {
+  .signs, .quotes { grid-template-columns: 1fr; }
+  .signs li { padding: 16px 0; }
+}
+.angle.work img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px; }
