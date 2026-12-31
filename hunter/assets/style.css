@@ -232,6 +232,43 @@ p { margin: 0; }
 .price-free { background: #111316; color: #fff; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 8px 16px; }
 @media (max-width: 760px) { .prices { grid-template-columns: 1fr; } .price-card { padding: 24px; } .price-free { font-size: 13px; padding: 8px 14px; white-space: nowrap; } }
 
+.cars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 700px) { .cars:not(:has(> :only-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1081px) { .cars:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.car-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: #fff; border-radius: var(--radius-lg); box-shadow: 0 18px 40px -28px rgba(0, 0, 0, .35); }
+.car-media { position: relative; background: var(--ink-3); }
+.car-track { display: flex; aspect-ratio: 4 / 3; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track .car-slide { position: relative; flex: 0 0 100%; height: 100%; aspect-ratio: auto; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.car-slide .shot { border-radius: 0; }
+.car-slide .shot::after { content: none; }
+.car-slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.car-slide figcaption { position: absolute; left: 12px; top: 12px; padding: 6px 13px; border-radius: 999px; background: rgba(17, 19, 22, .82); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.4; pointer-events: none; }
+.car-nav { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; padding: 2px; border-radius: 999px; background: rgba(17, 19, 22, .82); color: #fff; font-size: 14px; font-weight: 700; }
+.car-nav span { min-width: 34px; text-align: center; }
+.car-nav button { width: 40px; height: 40px; padding: 0 0 3px; border: 0; border-radius: 50%; background: none; font-size: 24px; line-height: 1; touch-action: manipulation; }
+.car-nav button:hover, .car-nav button:active { background: var(--accent); }
+.car-body { flex: 1; display: flex; flex-direction: column; padding: 24px 26px 26px; }
+.car-status { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--accent-lo); }
+.car-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.car-body h3 { font-size: 22px; }
+.car-facts { margin: 16px 0 20px; }
+.car-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line-dark); font-size: 15px; line-height: 1.4; }
+.car-facts dt { color: var(--muted-dark); }
+.car-facts dd { margin: 0; font-weight: 700; text-align: right; }
+.car-price { margin: auto 0 20px; }
+.car-price span { display: block; font-size: 14px; color: var(--muted-dark); }
+.car-price b { display: block; margin-top: 2px; font: 800 24px/1.25 var(--head); white-space: nowrap; }
+@media (min-width: 901px) {
+  .cars > :only-child { grid-column: 1 / -1; flex-direction: row; }
+  .cars > :only-child .car-media { flex: 0 0 58%; }
+  .cars > :only-child .car-track { height: 100%; }
+  .cars > :only-child .car-body { padding: 40px 44px 44px; }
+  .cars > :only-child h3 { font-size: 32px; }
+  .cars > :only-child .car-price b { font-size: 30px; }
+}
+@media (max-width: 640px) { .car-body { padding: 20px; } }
+
 .field input[type="tel"] { width: 100%; background-color: var(--ink-3); border: 1px solid var(--line); color: #fff; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
 .field input[aria-invalid="true"] { border-color: var(--accent-hi); }
 .field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
