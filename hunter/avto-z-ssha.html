@@ -15,9 +15,10 @@
   <meta property="og:url" content="https://hunter-sto.com/avto-z-ssha">
   <meta property="og:site_name" content="СТО Hunter">
   <meta property="og:image" content="https://images.unsplash.com/photo-1609386464913-4cbfa39de540?w=1200&amp;h=630&amp;q=70&amp;auto=format&amp;fit=crop">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=38">
+  <link rel="stylesheet" href="assets/style.css?v=39">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AutoRepair", "name": "СТО «Hunter»", "telephone": "+380966745225", "sameAs": ["https://www.instagram.com/3drozval_dnipro_cto_hunter/", "https://www.facebook.com/profile.php?id=61596703807808", "https://www.tiktok.com/@3d_rozval_dnipro"], "address": {"@type": "PostalAddress", "streetAddress": "вулиця Західний Шлях, 23", "addressLocality": "Дніпро", "addressRegion": "Дніпропетровська область", "postalCode": "49000", "addressCountry": "UA"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:30"}, "specialOpeningHoursSpecification": {"@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-31", "validThrough": "2027-01-03"}, "@id": "https://hunter-sto.com/#sto", "url": "https://hunter-sto.com/", "image": "https://hunter-sto.com/assets/box.jpg", "areaServed": {"@type": "City", "name": "Дніпро"}}, {"@type": "Service", "name": "Авто з США під ключ", "url": "https://hunter-sto.com/avto-z-ssha", "areaServed": {"@type": "City", "name": "Дніпро"}, "provider": {"@id": "https://hunter-sto.com/#sto"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "СТО Hunter", "item": "https://hunter-sto.com/"}, {"@type": "ListItem", "position": 2, "name": "Авто з США", "item": "https://hunter-sto.com/avto-z-ssha"}]}]}</script>
 </head>
@@ -221,8 +222,8 @@
         <div class="booking-text">
           <p class="kicker">Заявка</p>
           <h2 class="section-title" id="booking-title">Підберемо авто під ваш бюджет</h2>
-          <p>Залиште номер, а ми самі вам зателефонуємо й розкажемо про варіанти.</p>
-          <ol class="booking-steps"><li>Ви лишаєте номер і зручний час.</li><li>Майстер телефонує вам у цей час.</li><li>Обговорюєте авто, бюджет і строки.</li></ol>
+          <p>Залиште номер, а ми самі з вами звʼяжемося й розкажемо про варіанти.</p>
+          <ol class="booking-steps"><li>Ви лишаєте номер і зручний час.</li><li id="booking-step">Майстер телефонує вам у цей час.</li><li>Обговорюєте авто, бюджет і строки.</li></ol>
           <div class="booking-alt">
             <p>Не хочете чекати дзвінка? Напишіть нам самі або зателефонуйте.</p>
             <a class="btn btn-light" href="viber://chat?number=%2B380966745225"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5.2 0 9 3.2 9 7.6s-3.8 7.6-9 7.6c-.8 0-1.6-.1-2.3-.2L5.6 21v-4.4C3.9 15.200 3 13 3 10.600 3 6.200 6.800 3 12 3z"/></svg>Написати у Viber</a>
@@ -242,8 +243,13 @@
           <fieldset class="field"><legend>Як вам зручніше поговорити</legend><div class="pills">
             <label><input type="radio" name="way" value="Телефонний дзвінок" checked><span>Телефонний дзвінок</span></label><label><input type="radio" name="way" value="Viber"><span>Viber</span></label><label><input type="radio" name="way" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="way" value="WhatsApp"><span>WhatsApp</span></label>
           </div></fieldset>
+          <div class="field" id="tg-field" hidden>
+            <label class="field"><span>Юзернейм у Telegram <small>(необов’язково)</small></span><input type="text" name="telegram" placeholder="@username" maxlength="64" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="tg-hint tg-error"></label>
+            <p class="field-hint" id="tg-hint">Немає юзернейму? Напишемо за номером телефону.</p>
+            <p class="field-error" id="tg-error" role="alert" hidden>Перевірте юзернейм: латинські літери, цифри та _, від 4 символів. Або залиште поле порожнім.</p>
+          </div>
           <div class="field-row">
-            <label class="field"><span>Коли вам зателефонувати</span><select name="day"><option value="">Найближчим часом</option></select></label>
+            <label class="field"><span id="when-label">Коли вам зателефонувати</span><select name="day"><option value="">Найближчим часом</option></select></label>
             <label class="field"><span>О котрій годині</span><select name="time"><option value="">Будь-коли</option><option>08:00–10:00</option><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:30</option></select></label>
           </div>
           <label class="field"><span>Коментар <small>(необов’язково)</small></span><textarea name="note" rows="3" placeholder="Побажання до авто. Наприклад: пробіг до 100 тис. км, бензин"></textarea></label>
@@ -370,6 +376,6 @@
     <button class="lb-arrow lb-next" type="button" data-lb="next" aria-label="Наступне фото">›</button>
   </div>
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=38"></script>
+  <script src="assets/site.js?v=39"></script>
 </body>
 </html>

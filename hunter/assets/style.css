@@ -276,6 +276,10 @@ p { margin: 0; }
 .field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
 .booking-done .btn-outline { background: none; }
 .form-note { margin: 0; font-size: 13px; opacity: .75; }
+.field-hint { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+#tg-field .field-error { margin: 6px 0 0; }
+.js:not(.has-reveal) .reveal { animation: reveal-safe .4s 3s forwards; }
+@keyframes reveal-safe { to { opacity: 1; transform: none; } }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 #booking-form [type="submit"]:disabled { opacity: .7; cursor: wait; }
 .booking-done h3 { font-size: 26px; }

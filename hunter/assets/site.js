@@ -108,6 +108,7 @@
       }
     }, { threshold: 0.12 });
     for (const el of $$(".reveal")) observer.observe(el);
+    document.documentElement.classList.add("has-reveal");
   }
 
   document.fonts.ready.then(() => {
@@ -253,6 +254,24 @@
     const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
     phone.addEventListener("input", () => validPhone() && mark(false));
 
+    const nick = form.elements.telegram, nickError = $("#tg-error");
+    const way = () => form.elements.way.value;
+    const nickName = () => nick.value.trim().replace(/^(?:https?:\/\/)?(?:t\.me|telegram\.me)\//i, "").replace(/^@/, "");
+    const validNick = () => way() !== "Telegram" || !nickName() || /^[a-z]\w{3,31}$/i.test(nickName());
+    const markNick = (bad) => { nickError.hidden = !bad; nick.setAttribute("aria-invalid", String(bad)); };
+    const showWay = () => {
+      const call = way() === "Телефонний дзвінок";
+      $("#tg-field").hidden = way() !== "Telegram";
+      $("#when-label").textContent = call ? "Коли вам зателефонувати" : "Коли вам написати";
+      $("#booking-step").textContent = call ? "Майстер телефонує вам у цей час." : `Майстер пише вам у ${way()} у цей час.`;
+      markNick(false);
+    };
+    nick.addEventListener("input", () => validNick() && markNick(false));
+    form.addEventListener("change", (event) => { if (event.target.name === "way") showWay(); });
+    form.addEventListener("reset", () => setTimeout(showWay));
+    addEventListener("pageshow", showWay);
+    showWay();
+
     let token = "", widget = null, onToken = () => {};
     const guard = document.createElement("div");
     form.querySelector("[type=submit]").before(guard);
@@ -277,6 +296,8 @@
       event.preventDefault();
       if (!validPhone()) { mark(true); phone.focus(); return; }
       mark(false);
+      if (!validNick()) { markNick(true); nick.focus(); return; }
+      const user = way() === "Telegram" && nickName() ? `@${nickName()}` : "";
       const data = new FormData(form), get = (key) => (data.get(key) || "").trim();
       const services = data.getAll("service");
       $("#booking-summary").textContent = [
@@ -285,8 +306,8 @@
         `Телефон: ${get("phone")}`,
         get("car") && `Авто: ${get("car")}`,
         get("budget") && `Бюджет: ${get("budget")}`,
-        `Як поговорити: ${get("way")}`,
-        `Коли зателефонувати: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
+        `Як поговорити: ${get("way")}${user && `, ${user}`}`,
+        `Коли: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
         get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
       const button = form.querySelector("[type=submit]"), label = button.textContent;
@@ -301,7 +322,7 @@
           headers: { "Content-Type": "application/json" },
           signal: stop.signal,
           body: JSON.stringify({
-            service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"),
+            service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"), telegram: user,
             when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"), token,
           }),
         });
