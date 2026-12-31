@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://images.unsplash.com/photo-1609386464913-4cbfa39de540?w=1200&amp;h=630&amp;q=70&amp;auto=format&amp;fit=crop">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=32">
+  <link rel="stylesheet" href="assets/style.css?v=33">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -65,20 +65,28 @@
       </div>
     </section>
 
-    <section class="section tone-paper" id="pryklad" aria-labelledby="case-title">
-      <div class="container case">
-        <div class="case-text reveal">
-          <p class="kicker">Привезли зі США</p>
-          <h2 class="section-title" id="case-title">Ford Fusion 2019</h2>
-          <p class="section-intro">Биту машину з аукціону вже доставили на наше СТО. Далі ремонтуємо її тут же.</p>
-          <p class="case-price"><span>Разом із ремонтом</span><b>близько $13 000</b></p>
-          <ul class="case-facts"><li><b>2 місяці</b><span>тривала доставка</span></li><li><b>Плагін-гібрид</b><span>тип двигуна</span></li><li><b>Titanium</b><span>максимальна комплектація</span></li></ul>
-          <a class="btn btn-accent" href="#booking" data-car="Ford Fusion, 2019, плагін-гібрид">Хочу схоже авто</a>
+    <section class="section tone-paper" id="pryklady" aria-labelledby="cars-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Приклади</p>
+          <h2 class="section-title" id="cars-title">Авто, які ми привезли</h2>
+          <p class="section-intro">Гортайте знімки: від майданчика аукціону до нашого боксу.</p>
         </div>
-        <div class="case-media reveal">
-          <figure class="gallery-slide is-wide"><button class="shot" type="button" aria-label="Відкрити фото 1"><img src="assets/ford-auktsion.webp" alt="Білий Ford Fusion 2019 із пошкодженою передньою частиною на майданчику аукціону у США" loading="lazy" decoding="async"></button><figcaption>На аукціоні у США</figcaption></figure>
-          <figure class="case-video"><video src="assets/ford.mp4" poster="assets/ford-video.webp" width="320" height="568" preload="none" muted loop playsinline controls aria-label="Відео: Ford Fusion на евакуаторі біля СТО «Hunter»"></video><figcaption>Приїхав на СТО</figcaption></figure>
-          <figure class="gallery-slide"><button class="shot" type="button" aria-label="Відкрити фото 2"><img src="assets/ford-boks.webp" alt="Ford Fusion 2019 із США в боксі СТО «Hunter» перед ремонтом" loading="lazy" decoding="async"></button><figcaption>У нашому боксі</figcaption></figure>
+        <div class="cars">
+          <article class="car-card reveal">
+            <div class="car-media"><div class="car-track">
+              <figure class="car-slide gallery-slide"><button class="shot" type="button" aria-label="Ford Fusion 2019: відкрити фото 1"><img src="assets/ford-auktsion.webp" alt="Білий Ford Fusion 2019 із пошкодженою передньою частиною на майданчику аукціону у США" style="object-position:22% 50%" loading="lazy" decoding="async"></button><figcaption>На аукціоні у США</figcaption></figure>
+              <figure class="car-slide car-video"><video src="assets/ford.mp4" poster="assets/ford-video.webp" style="object-position:50% 38%" preload="none" muted loop playsinline controls aria-label="Відео: Ford Fusion на евакуаторі біля СТО «Hunter»"></video><figcaption>Приїхав на СТО</figcaption></figure>
+              <figure class="car-slide gallery-slide"><button class="shot" type="button" aria-label="Ford Fusion 2019: відкрити фото 2"><img src="assets/ford-boks.webp" alt="Ford Fusion 2019 із США в боксі СТО «Hunter» перед ремонтом" style="object-position:50% 48%" loading="lazy" decoding="async"></button><figcaption>У нашому боксі</figcaption></figure>
+              </div><div class="car-nav" hidden><button type="button" data-go="-1" aria-label="Попередній знімок">‹</button><span>1 / 3</span><button type="button" data-go="1" aria-label="Наступний знімок">›</button></div></div>
+            <div class="car-body">
+              <p class="car-status">Уже на нашому СТО</p>
+              <h3>Ford Fusion 2019</h3>
+              <dl class="car-facts"><div><dt>Двигун</dt><dd>плагін-гібрид</dd></div><div><dt>Комплектація</dt><dd>Titanium, максимальна</dd></div><div><dt>Доставка</dt><dd>2 місяці</dd></div></dl>
+              <p class="car-price"><span>Разом із ремонтом</span><b>близько $13 000</b></p>
+              <a class="btn btn-accent" href="#booking" data-car="Ford Fusion, 2019, плагін-гібрид" aria-label="Хочу схоже авто: Ford Fusion 2019">Хочу схоже авто</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -342,6 +350,6 @@
     <button class="lb-arrow lb-next" type="button" data-lb="next" aria-label="Наступне фото">›</button>
   </div>
   <script type="application/json" id="week">[[480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], [480, 1110], null]</script>
-  <script src="assets/site.js?v=32"></script>
+  <script src="assets/site.js?v=33"></script>
 </body>
 </html>

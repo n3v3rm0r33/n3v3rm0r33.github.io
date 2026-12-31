@@ -125,7 +125,8 @@
 
   const box = $("#lightbox");
   if (box) {
-    const slides = $$(".gallery-slide");
+    const all = $$(".gallery-slide");
+    let slides = all;
     let current = 0, before = null, touch = null;
     const show = (index) => {
       current = (index + slides.length) % slides.length;
@@ -140,11 +141,14 @@
       document.body.classList.remove("lb-open");
       before?.focus();
     };
-    slides.forEach((slide, index) => $(".shot", slide).addEventListener("click", (event) => {
+    all.forEach((slide) => $(".shot", slide).addEventListener("click", (event) => {
       before = event.currentTarget;
       box.hidden = false;
       document.body.classList.add("lb-open");
-      show(index);
+      const car = slide.closest(".car-card");
+      slides = car ? $$(".gallery-slide", car) : all;
+      for (const arrow of $$(".lb-arrow")) arrow.hidden = slides.length < 2;
+      show(slides.indexOf(slide));
       $(".lb-close").focus();
     }));
     if (slides.length < 2) for (const arrow of $$(".lb-arrow")) arrow.hidden = true;
@@ -173,7 +177,19 @@
     });
   }
 
-  for (const video of $$(".case-video video")) {
+  for (const media of $$(".car-media")) {
+    const track = $(".car-track", media), nav = $(".car-nav", media);
+    if (!nav) continue;
+    const count = track.children.length;
+    const now = () => Math.round(track.scrollLeft / track.clientWidth);
+    nav.hidden = false;
+    track.addEventListener("scroll", () => { $("span", nav).textContent = `${now() + 1} / ${count}`; }, { passive: true });
+    nav.addEventListener("click", (event) => {
+      const step = Number(event.target.closest("[data-go]")?.dataset.go);
+      if (step) track.scrollTo({ left: ((now() + step + count) % count) * track.clientWidth, behavior: still ? "auto" : "smooth" });
+    });
+  }
+  for (const video of $$(".car-video video")) {
     if (still || !("IntersectionObserver" in window)) continue;
     const manual = () => { video.controls = true; };
     let paused = false;
