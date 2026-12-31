@@ -269,6 +269,8 @@ p { margin: 0; }
 }
 @media (max-width: 640px) { .car-body { padding: 20px; } }
 
+@media (max-width: 640px) { .hero-social .soc { flex: 1 1 calc(50% - 4px); font-size: 14px; } }
+
 .field input[type="tel"] { width: 100%; background-color: var(--ink-3); border: 1px solid var(--line); color: #fff; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
 .field input[aria-invalid="true"] { border-color: var(--accent-hi); }
 .field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
