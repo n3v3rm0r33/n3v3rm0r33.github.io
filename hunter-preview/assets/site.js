@@ -1,0 +1,302 @@
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const weekData = $("#week");
+  const week = weekData && JSON.parse(weekData.textContent);
+  const hoursOf = (day) => (week ? week[(day + 6) % 7] : [0, 1440]);
+  const DAY_ACC = ["неділю", "понеділок", "вівторок", "середу", "четвер", "пʼятницю", "суботу"];
+  const DAY_SHORT = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const clock = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+  function kyivNow() {
+    const part = {};
+    for (const { type, value } of new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date())) part[type] = Number(value);
+    const noon = Date.UTC(part.year, part.month - 1, part.day, 12);
+    return { day: new Date(noon).getUTCDay(), minutes: part.hour * 60 + part.minute, noon };
+  }
+
+  const HOLIDAYS = ["01-01", "12-25"];
+  const holiday = (noon) => HOLIDAYS.includes(new Date(noon).toISOString().slice(5, 10));
+
+  function status() {
+    const now = kyivNow();
+    if (holiday(now.noon)) return [false, "Свято · графік уточніть телефоном"];
+    const today = hoursOf(now.day);
+    if (today && now.minutes >= today[0] && now.minutes < today[1]) {
+      return [true, today[1] - today[0] === 1440 ? "Відчинено цілодобово" : `Відчинено · до ${clock(today[1])}`];
+    }
+    if (today && now.minutes < today[0]) return [false, `Зачинено · відкриємось сьогодні о ${clock(today[0])}`];
+    for (let i = 1; i <= 7; i++) {
+      const day = (now.day + i) % 7;
+      if (hoursOf(day) && !holiday(now.noon + i * 864e5)) return [false, `Зачинено · відкриємось ${i === 1 ? "завтра" : `у ${DAY_ACC[day]}`} о ${clock(hoursOf(day)[0])}`];
+    }
+    return [false, "Зачинено"];
+  }
+
+  function renderStatus() {
+    const [open, text] = status();
+    for (const el of $$("[data-status]")) {
+      el.hidden = false;
+      el.classList.toggle("is-open", open);
+      el.classList.toggle("is-closed", !open);
+      $("[data-status-text]", el).textContent = text;
+    }
+    const { day } = kyivNow();
+    for (const row of $$("[data-day]")) row.classList.toggle("is-today", Number(row.dataset.day) === day);
+  }
+  if (week) {
+    renderStatus();
+    setInterval(renderStatus, 60000);
+  }
+
+  const header = $(".header");
+  const hero = $(".hero");
+  const nav = $("#nav");
+  const burger = $("#burger");
+  const callbar = $(".callbar");
+  function onScroll() {
+    header.classList.toggle("is-scrolled", scrollY > 40);
+    const nearEnd = innerHeight + scrollY > document.documentElement.scrollHeight - 160;
+    callbar?.classList.toggle("is-visible", scrollY > hero.offsetHeight * 0.6 && !nearEnd);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  function menu(open) {
+    nav.classList.toggle("is-open", open);
+    header.classList.toggle("is-menu", open);
+    burger.setAttribute("aria-expanded", String(open));
+  }
+  burger.addEventListener("click", () => menu(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (event) => event.target.closest("a") && menu(false));
+  document.addEventListener("keydown", (event) => event.key === "Escape" && menu(false));
+
+  function countUp(el) {
+    const target = Number(el.dataset.count), decimals = Number(el.dataset.decimals), start = performance.now();
+    (function tick(time) {
+      const k = Math.min(Math.max(time - start, 0) / 1100, 1);
+      el.textContent = (target * (1 - (1 - k) ** 3)).toFixed(decimals).replace(".", ",");
+      if (k < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  if (still || !("IntersectionObserver" in window)) {
+    for (const el of $$(".reveal")) el.classList.add("is-in", "is-ready");
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        const siblings = [...target.parentElement.children].filter((el) => el.classList.contains("reveal"));
+        target.style.transitionDelay = `${Math.min(siblings.indexOf(target), 5) * 70}ms`;
+        target.classList.add("is-in");
+        observer.unobserve(target);
+        setTimeout(() => { target.style.transitionDelay = ""; target.classList.add("is-ready"); }, 850);
+        const number = $("[data-count]", target);
+        if (number) countUp(number);
+      }
+    }, { threshold: 0.12 });
+    for (const el of $$(".reveal")) observer.observe(el);
+  }
+
+  document.fonts.ready.then(() => {
+  for (const text of $$(".review-text")) {
+    const line = parseFloat(getComputedStyle(text).lineHeight) || 24;
+    if (text.scrollHeight - text.clientHeight < line / 2) {
+      text.classList.add("is-open");
+      continue;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "review-more";
+    button.textContent = "Читати повністю";
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", () => {
+      const open = text.classList.toggle("is-open");
+      button.textContent = open ? "Згорнути" : "Читати повністю";
+      button.setAttribute("aria-expanded", String(open));
+    });
+    text.after(button);
+  }
+  });
+
+  const box = $("#lightbox");
+  if (box) {
+    const slides = $$(".gallery-slide");
+    let current = 0, before = null, touch = null;
+    const show = (index) => {
+      current = (index + slides.length) % slides.length;
+      const image = $("img", slides[current]);
+      $("#lb-image").src = image.src;
+      $("#lb-image").alt = image.alt;
+      $("#lb-count").textContent = `${current + 1} / ${slides.length}`;
+      $("#lb-credit").innerHTML = $("figcaption", slides[current])?.innerHTML ?? "";
+    };
+    const close = () => {
+      box.hidden = true;
+      document.body.classList.remove("lb-open");
+      before?.focus();
+    };
+    slides.forEach((slide, index) => $(".shot", slide).addEventListener("click", (event) => {
+      before = event.currentTarget;
+      box.hidden = false;
+      document.body.classList.add("lb-open");
+      show(index);
+      $(".lb-close").focus();
+    }));
+    if (slides.length < 2) for (const arrow of $$(".lb-arrow")) arrow.hidden = true;
+    box.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-lb]")?.dataset.lb;
+      if (action === "close" || event.target === box) close();
+      if (action === "prev") show(current - 1);
+      if (action === "next") show(current + 1);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (box.hidden) return;
+      if (event.key === "Escape") close();
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+      if (event.key === "Tab") {
+        const items = $$("button:not([hidden]), a[href]", box);
+        event.preventDefault();
+        items[(items.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
+    });
+    box.addEventListener("touchstart", (event) => { touch = event.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (event) => {
+      const shift = touch === null ? 0 : event.changedTouches[0].clientX - touch;
+      if (Math.abs(shift) > 50) show(current + (shift < 0 ? 1 : -1));
+      touch = null;
+    });
+  }
+
+  for (const video of $$(".case-video video")) {
+    if (still || !("IntersectionObserver" in window)) continue;
+    const manual = () => { video.controls = true; };
+    let paused = false;
+    video.controls = false;
+    video.addEventListener("click", () => {
+      if (video.controls) return;
+      paused = !video.paused;
+      if (paused) video.pause(); else video.play().catch(manual);
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!paused) video.play().catch((error) => { if (error.name === "NotAllowedError") manual(); });
+    }, { threshold: 0.35 }).observe(video);
+  }
+  for (const link of $$("[data-car]")) link.addEventListener("click", () => {
+    const field = $('#booking-form [name="car"]');
+    if (field && !field.value) field.value = link.dataset.car;
+  });
+
+  const PRESS = ".is-link, .btn, .header-phone, .callbar, .pills label, .shot";
+  let pressed = null;
+  const release = (wait) => { const el = pressed; pressed = null; if (el) setTimeout(() => el.classList.remove("is-pressed"), wait); };
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    pressed = event.target.closest(PRESS);
+    pressed?.classList.add("is-pressed", "is-ready");
+  }, { passive: true });
+  document.addEventListener("pointerup", () => release(260), { passive: true });
+  document.addEventListener("pointercancel", () => release(0), { passive: true });
+  addEventListener("pageshow", () => { for (const el of $$(".is-pressed")) el.classList.remove("is-pressed"); });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest(".is-link .text-link");
+    if (!link || still || !link.closest(".is-pressed") || event.metaKey || event.ctrlKey) return;
+    if (link.target || link.getAttribute("href").startsWith("#")) return;
+    event.preventDefault();
+    setTimeout(() => { location.href = link.href; }, 170);
+  });
+
+  const LEAD_URL = "https://hunter-sto.com/api/lead";
+  const form = $("#booking-form");
+  if (form) {
+    const now = kyivNow();
+    for (let i = 0, added = 0; added < 7 && i < 14; i++) {
+      const date = new Date(now.noon + i * 864e5);
+      const span = hoursOf(date.getUTCDay());
+      if (!span || holiday(date.getTime()) || (i === 0 && now.minutes >= span[1] - 60)) continue;
+      const day = `${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+      form.elements.day.add(new Option(`${["Сьогодні", "Завтра"][i] ?? DAY_SHORT[date.getUTCDay()]}, ${day}`));
+      added++;
+    }
+    const phone = form.elements.phone, error = $("#phone-error"), done = $("#booking-done");
+    const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
+    const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
+    phone.addEventListener("input", () => validPhone() && mark(false));
+
+    let token = "", widget = null, onToken = () => {};
+    const guard = document.createElement("div");
+    form.querySelector("[type=submit]").before(guard);
+    window.onGuardReady = () => {
+      widget = window.turnstile.render(guard, {
+        sitekey: "0x4AAAAAAHHjkA729pc1OxGs", appearance: "interaction-only", theme: "dark", language: "uk",
+        callback: (value) => { token = value; onToken(); },
+        "expired-callback": () => { token = ""; },
+        "error-callback": () => { onToken(); return true; },
+      });
+    };
+    const loadGuard = () => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onGuardReady";
+      script.async = true;
+      script.onerror = () => onToken();
+      document.head.append(script);
+    };
+    form.addEventListener("focusin", loadGuard, { once: true });
+    const guardDone = () => token ? null : new Promise((resolve) => { onToken = resolve; setTimeout(resolve, 8000); });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!validPhone()) { mark(true); phone.focus(); return; }
+      mark(false);
+      const data = new FormData(form), get = (key) => (data.get(key) || "").trim();
+      const services = data.getAll("service");
+      $("#booking-summary").textContent = [
+        services.length && `Послуга: ${services.join(", ")}`,
+        get("name") && `Імʼя: ${get("name")}`,
+        `Телефон: ${get("phone")}`,
+        get("car") && `Авто: ${get("car")}`,
+        get("budget") && `Бюджет: ${get("budget")}`,
+        `Як поговорити: ${get("way")}`,
+        `Коли зателефонувати: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
+        get("note") && `Коментар: ${get("note")}`,
+      ].filter(Boolean).join("\n");
+      const button = form.querySelector("[type=submit]"), label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Надсилаємо…";
+      let sent = false;
+      await guardDone();
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+      try {
+        const reply = await fetch(LEAD_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: stop.signal,
+          body: JSON.stringify({
+            service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"),
+            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"), token,
+          }),
+        });
+        sent = reply.ok && (await reply.json()).ok === true;
+      } catch { sent = false; }
+      clearTimeout(timer);
+      token = "";
+      if (widget !== null) window.turnstile.reset(widget);
+      button.disabled = false;
+      button.textContent = label;
+      done.classList.toggle("is-failed", !sent);
+      $("#booking-ok").hidden = !sent;
+      $("#booking-fail").hidden = sent;
+      $("#booking-done-title").textContent = sent ? "Заявку надіслано" : "Заявка не надіслалась";
+      if (sent) form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+    $("#booking-again").addEventListener("click", () => { done.hidden = true; form.hidden = false; phone.focus(); });
+  }
+})();
