@@ -7,6 +7,9 @@
 .news-filter button[aria-pressed="true"] { background: #111316; border-color: #111316; color: #fff; }
 .news-card .news-photo { padding: 0; flex: none; display: block; overflow: hidden; }
 .news-card img { display: block; }
+.news-card .news-sign { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; aspect-ratio: 4 / 3; padding: 20px; text-align: center; color: #fff; background: var(--stripe) 0 100% / 100% 10px no-repeat, radial-gradient(90% 120% at 88% 10%, color-mix(in srgb, var(--accent) 38%, var(--ink)), var(--ink) 65%); container-type: inline-size; }
+.news-sign b { font: italic 800 clamp(26px, 11.5cqi, 76px)/1.05 var(--head); white-space: nowrap; }
+.news-sign span { font-size: clamp(16px, 5cqi, 24px); font-weight: 700; color: #fff; }
 .news-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0; font-size: 14px; color: var(--muted-dark); }
 .news-meta span { color: var(--accent-lo); font-weight: 700; }
 .news-card h3 { overflow-wrap: break-word; }

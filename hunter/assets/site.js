@@ -22,12 +22,16 @@
   }
 
   const HOLIDAYS = ["01-01", "12-25"];
-  const holiday = (noon) => HOLIDAYS.includes(new Date(noon).toISOString().slice(5, 10));
+
+  const CLOSED = ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"];
+  const iso = (noon) => new Date(noon).toISOString().slice(0, 10);
+  const closed = (noon) => CLOSED.includes(iso(noon));
+  const holiday = (noon) => closed(noon) || HOLIDAYS.includes(iso(noon).slice(5));
 
   function status() {
     const now = kyivNow();
-    if (holiday(now.noon)) return [false, "Свято · графік уточніть телефоном"];
-    const today = hoursOf(now.day);
+    if (holiday(now.noon) && !closed(now.noon)) return [false, "Свято · графік уточніть телефоном"];
+    const today = closed(now.noon) ? null : hoursOf(now.day);
     if (today && now.minutes >= today[0] && now.minutes < today[1]) {
       return [true, today[1] - today[0] === 1440 ? "Відчинено цілодобово" : `Відчинено · до ${clock(today[1])}`];
     }
@@ -47,7 +51,11 @@
       el.classList.toggle("is-closed", !open);
       $("[data-status-text]", el).textContent = text;
     }
-    const { day } = kyivNow();
+    const { day, noon } = kyivNow();
+    for (let i = 0; i < 7; i++) if (closed(noon + i * 864e5)) {
+      const cell = $(`[data-day="${(day + i) % 7}"] td`);
+      if (cell) cell.textContent = "Зачинено";
+    }
     for (const row of $$("[data-day]")) row.classList.toggle("is-today", Number(row.dataset.day) === day);
   }
   if (week) {

@@ -1,6 +1,13 @@
 (() => {
   "use strict";
   const STEP = 6;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date());
+  for (const old of document.querySelectorAll(".news-card[data-until]")) {
+    if (old.dataset.until >= today) continue;
+    const day = old.querySelector("time").dateTime;
+    const same = [...document.querySelectorAll(".news-card")].filter((card) => card.querySelector("time").dateTime === day);
+    same.at(-1).after(old);
+  }
   const cards = [...document.querySelectorAll(".news-card")];
   const filter = document.querySelector(".news-filter");
   const more = document.querySelector(".news-more");
