@@ -275,7 +275,11 @@ p { margin: 0; }
 .field input[aria-invalid="true"] { border-color: var(--accent-hi); }
 .field-error { margin-top: -8px; color: var(--accent-hi); font-size: 14px; font-weight: 600; }
 .booking-done .btn-outline { background: none; }
-.form-note { margin: 0; font-size: 13px; opacity: .75; }
+.form-note { margin: 0; font-size: 13px; line-height: 1.5; opacity: .85; }
+.form-off { margin: 0 0 14px; }
+.js .form-off { max-height: 0; margin: 0; padding-block: 0; overflow: hidden; visibility: hidden; animation: form-off 0s 6s forwards; }
+.js .is-ready .form-off { display: none; }
+@keyframes form-off { to { max-height: 300px; margin-bottom: 14px; padding-block: 14px; visibility: visible; } }
 .field-hint { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
 #tg-field .field-error { margin: 6px 0 0; }
 .js:not(.has-reveal) .reveal { animation: reveal-safe .4s 3s forwards; }

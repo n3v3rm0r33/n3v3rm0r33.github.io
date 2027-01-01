@@ -186,6 +186,47 @@
     });
   }
 
+  const { page: PAGE, service: SERVICE = "none" } = document.body.dataset;
+  window.dataLayer = window.dataLayer || [];
+  const track = (event, data) => window.dataLayer.push({
+    event, site_page: PAGE, service: SERVICE, contact_method: "none", placement: "none",
+    link_type: undefined, error_stage: undefined, error_type: undefined, lead_id: undefined, ...data,
+  });
+  const METHOD = { "Телефонний дзвінок": "phone", Viber: "viber", Telegram: "telegram", WhatsApp: "whatsapp" };
+  const PLACES = [["#booking-done", "booking_result"], [".callbar", "sticky_bar"], [".header", "header"], [".footer", "footer"], [".hero", "hero"]];
+  const placeOf = (el) => PLACES.find(([selector]) => el.closest(selector))?.[1] ?? el.closest("section[id]")?.id ?? "page";
+  const clickOf = (link) => {
+    if (link.protocol === "tel:") return ["phone_click", { contact_method: "phone" }];
+    if (link.protocol === "viber:") return ["viber_click", { contact_method: "viber" }];
+    if (/(^|\.)google\.com$/.test(link.hostname) && link.pathname.startsWith("/maps/dir/")) return ["route_click", {}];
+    if (/(^|\.)instagram\.com$/.test(link.hostname)) return ["instagram_click", { link_type: /^\/(reel|p)\//.test(link.pathname) ? "post" : link.pathname.startsWith("/stories/") ? "story" : "profile" }];
+    return null;
+  };
+  let lastLink = null, lastTime = 0;
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[href]"), found = link && clickOf(link);
+    if (!found || (link === lastLink && event.timeStamp - lastTime < 1500)) return;
+    lastLink = link;
+    lastTime = event.timeStamp;
+    track(found[0], { ...found[1], placement: placeOf(link) });
+  }, true);
+  if (SERVICE !== "none") track("service_view", { placement: "page" });
+
+  const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], CLICK_ID = ["gclid", "gbraid", "wbraid", "fbclid", "ttclid", "msclkid"];
+  const adTag = (key, value) => {
+    value = (value || "").trim();
+    if (CLICK_ID.includes(key)) return /^[\w.-]{1,250}$/.test(value) ? value : "";
+    return /^[\p{L}\p{N} ._\-+|:/(),%]{1,100}$/u.test(value) && !/^(?:\+38)?0\d{9}$/.test(value) ? value : "";
+  };
+  const ads = (() => {
+    const query = new URLSearchParams(location.search), found = {};
+    for (const key of [...UTM, ...CLICK_ID]) { const value = adTag(key, query.get(key)); if (value) found[key] = value; }
+    try {
+      if (Object.keys(found).length) sessionStorage.setItem("hunter_ads", JSON.stringify(found));
+      return JSON.parse(sessionStorage.getItem("hunter_ads")) || {};
+    } catch { return found; }
+  })();
+
   for (const media of $$(".car-media")) {
     const track = $(".car-track", media), nav = $(".car-nav", media);
     if (!nav) continue;
@@ -213,9 +254,11 @@
       else if (!paused) video.play().catch((error) => { if (error.name === "NotAllowedError") manual(); });
     }, { threshold: 0.35 }).observe(video);
   }
+
+  let carFilled = "";
   for (const link of $$("[data-car]")) link.addEventListener("click", () => {
     const field = $('#booking-form [name="car"]');
-    if (field && !field.value) field.value = link.dataset.car;
+    if (field && (!field.value.trim() || field.value === carFilled)) field.value = carFilled = link.dataset.car;
   });
 
   const PRESS = ".is-link, .btn, .header-phone, .callbar, .pills label, .shot";
@@ -240,15 +283,38 @@
   const LEAD_URL = "https://hunter-sto.com/api/lead";
   const form = $("#booking-form");
   if (form) {
-    const now = kyivNow();
-    for (let i = 0, added = 0; added < 7 && i < 14; i++) {
-      const date = new Date(now.noon + i * 864e5);
-      const span = hoursOf(date.getUTCDay());
-      if (!span || holiday(date.getTime()) || (i === 0 && now.minutes >= span[1] - 60)) continue;
-      const day = `${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
-      form.elements.day.add(new Option(`${["Сьогодні", "Завтра"][i] ?? DAY_SHORT[date.getUTCDay()]}, ${day}`));
-      added++;
-    }
+
+    const day = form.elements.day, time = form.elements.time;
+    const TIMES = [...time.options].slice(1).map((option) => option.text);
+    const fill = (select, texts) => {
+      if ([...select.options].slice(1).map((option) => option.text).join() === texts.join()) return;
+      const chosen = select.value;
+      select.length = 1;
+      for (const text of texts) select.add(new Option(text));
+      select.value = chosen;
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    };
+    const refresh = () => {
+      const now = kyivNow(), days = [];
+      for (let i = 0; days.length < 7 && i < 14; i++) {
+        const date = new Date(now.noon + i * 864e5);
+        const span = hoursOf(date.getUTCDay());
+        if (!span || holiday(date.getTime()) || (i === 0 && now.minutes >= span[1] - 60)) continue;
+        const text = `${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+        days.push(`${["Сьогодні", "Завтра"][i] ?? DAY_SHORT[date.getUTCDay()]}, ${text}`);
+      }
+      fill(day, days);
+      const today = day.value.startsWith("Сьогодні");
+      fill(time, TIMES.filter((text) => {
+        const [hour, minute] = text.split("–")[1].split(":").map(Number);
+        return !today || hour * 60 + minute > now.minutes + 15;
+      }));
+    };
+    refresh();
+    day.addEventListener("change", refresh);
+    form.addEventListener("focusin", refresh);
+    form.addEventListener("reset", () => setTimeout(refresh));
+    addEventListener("pageshow", refresh);
     const phone = form.elements.phone, error = $("#phone-error"), done = $("#booking-done");
     const validPhone = () => /^(?:38)?0\d{9}$/.test(phone.value.replace(/\D/g, ""));
     const mark = (bad) => { error.hidden = !bad; phone.setAttribute("aria-invalid", String(bad)); };
@@ -273,8 +339,8 @@
     showWay();
 
     let token = "", widget = null, onToken = () => {};
-    const guard = document.createElement("div");
-    form.querySelector("[type=submit]").before(guard);
+    const guard = document.createElement("div"), button = form.querySelector("[type=submit]");
+    button.before(guard);
     window.onGuardReady = () => {
       widget = window.turnstile.render(guard, {
         sitekey: "0x4AAAAAAHHjkA729pc1OxGs", appearance: "interaction-only", theme: "dark", language: "uk",
@@ -292,11 +358,17 @@
     };
     form.addEventListener("focusin", loadGuard, { once: true });
     const guardDone = () => token ? null : new Promise((resolve) => { onToken = resolve; setTimeout(resolve, 8000); });
+    const formEvent = (name, data) => track(name, {
+      service: new FormData(form).getAll("service").join(", ") || SERVICE, contact_method: METHOD[way()], placement: "booking", ...data,
+    });
+    let started = false;
+    form.addEventListener("input", () => { if (!started) { started = true; formEvent("booking_start"); } });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!validPhone()) { mark(true); phone.focus(); return; }
+      refresh();
+      if (!validPhone()) { mark(true); phone.focus(); formEvent("booking_error", { error_stage: "validation", error_type: "phone" }); return; }
       mark(false);
-      if (!validNick()) { markNick(true); nick.focus(); return; }
+      if (!validNick()) { markNick(true); nick.focus(); formEvent("booking_error", { error_stage: "validation", error_type: "telegram" }); return; }
       const user = way() === "Telegram" && nickName() ? `@${nickName()}` : "";
       const data = new FormData(form), get = (key) => (data.get(key) || "").trim();
       const services = data.getAll("service");
@@ -310,10 +382,18 @@
         `Коли: ${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`,
         get("note") && `Коментар: ${get("note")}`,
       ].filter(Boolean).join("\n");
-      const button = form.querySelector("[type=submit]"), label = button.textContent;
+      if (document.documentElement.hasAttribute("data-test")) {
+        $("#booking-test").hidden = false;
+        $("#booking-done-title").textContent = "Перевірка пройшла";
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+        return;
+      }
+      const label = button.textContent;
       button.disabled = true;
       button.textContent = "Надсилаємо…";
-      let sent = false;
+      let sent = false, why = "network";
       await guardDone();
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
       try {
@@ -323,11 +403,13 @@
           signal: stop.signal,
           body: JSON.stringify({
             service: services.join(", "), name: get("name"), phone: get("phone"), car: get("car"), budget: get("budget"), way: get("way"), telegram: user,
-            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"), token,
+            when: `${get("day") || "найближчим часом"}, ${get("time") || "будь-коли"}`, note: get("note"), page: document.title.split(" — ")[0], site: get("site"), token, ads,
           }),
         });
-        sent = reply.ok && (await reply.json()).ok === true;
-      } catch { sent = false; }
+        const answer = await reply.json();
+        sent = reply.ok && answer.ok === true;
+        why = answer.error || `http_${reply.status}`;
+      } catch (error) { why = error.name === "AbortError" ? "timeout" : "network"; }
       clearTimeout(timer);
       token = "";
       if (widget !== null) window.turnstile.reset(widget);
@@ -337,11 +419,17 @@
       $("#booking-ok").hidden = !sent;
       $("#booking-fail").hidden = sent;
       $("#booking-done-title").textContent = sent ? "Заявку надіслано" : "Заявка не надіслалась";
-      if (sent) form.reset();
+
+      if (!sent) formEvent("booking_error", { error_stage: "server", error_type: why });
+      else if (!get("site")) formEvent("generate_lead", { lead_id: crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}` });
+      if (sent) { form.reset(); started = false; }
       form.hidden = true;
       done.hidden = false;
       done.focus();
     });
     $("#booking-again").addEventListener("click", () => { done.hidden = true; form.hidden = false; phone.focus(); });
+
+    button.disabled = false;
+    form.classList.add("is-ready");
   }
 })();
